@@ -1,0 +1,58 @@
+\set ON_ERROR_STOP 1
+insert into auth.users(id,email) values ('00000000-0000-0000-0000-00000000000a','monito@dosislas.example'),('00000000-0000-0000-0000-00000000000b','monita@dosislas.example'),('00000000-0000-0000-0000-00000000000c','intruso@x.com');
+\i :cuentas
+insert into public.preguntas(texto) values ('¿Uno?'),('¿Dos?');
+create table public._r(n serial,prueba text,ok boolean); grant all on public._r to public; grant all on sequence public._r_n_seq to public;
+create function public.t(p text,q text,espera text) returns void language plpgsql as $$
+declare r text; begin begin execute q into r; r:=coalesce(r,'null'); exception when others then r:='ERROR'; if espera<>'ERROR' then raise notice '% -> %',p,sqlerrm; end if; end;
+insert into public._r(prueba,ok) values(p||' ['||r||']', r=espera); end $$;
+create function public.filas(q text) returns text language plpgsql as $$ declare n int; begin execute q; get diagnostics n=row_count; return n; end $$;
+grant execute on function public.t(text,text,text),public.filas(text) to anon,authenticated;
+create function public.soy(x text) returns void language sql as $$ select set_config('request.jwt.claim.sub',case when x='' then '' else '00000000-0000-0000-0000-00000000000'||x end,false) $$;
+grant execute on function public.soy(text) to anon,authenticated;
+
+set role authenticated; select soy('a');
+select t('A crea álbum',$$select filas('insert into albumes(nombre) values(''Playa'')')$$,'1');
+select t('A sube foto',$$select filas('insert into fotos(ruta,ruta_mini,album_id) select ''a/1.jpg'',''a/1m.jpg'',id from albumes')$$,'1');
+select t('A no firma como B',$$select filas('insert into fotos(ruta,ruta_mini,autor) values(''z'',''zz'',''00000000-0000-0000-0000-00000000000b'')')$$,'ERROR');
+select t('A manda botella',$$select filas('insert into botellas(texto) values(''hola'')')$$,'1');
+select t('A no abre la suya',$$select filas('update botellas set abierta_en=now()')$$,'0');
+select t('A no edita texto',$$select filas('update botellas set texto=''x''')$$,'ERROR');
+select t('Pregunta del día',$$select respuestas_listas from pregunta_de_hoy()$$,'0');
+select t('Pregunta estable',$$select count(distinct texto) from (select * from pregunta_de_hoy() union all select * from pregunta_de_hoy()) z$$,'1');
+select t('A responde',$$select filas('insert into respuestas(fecha,texto) values(hoy(),''sí'')')$$,'1');
+select t('A no cambia respuesta',$$select filas('update respuestas set texto=''no''')$$,'ERROR');
+select t('Llave de widget',$$select length(crear_llave_widget())$$,'64');
+select t('Llaves no se leen',$$select count(*) from llaves_widget$$,'ERROR');
+select t('Cambia km y fecha',$$select filas('update ajustes set km=440, fecha_encuentro=''2027-01-01''')$$,'1');
+select t('Sube a su carpeta',$$select filas('insert into storage.objects(bucket_id,name) values(''recuerdos'',''00000000-0000-0000-0000-00000000000a/1.jpg'')')$$,'1');
+select t('No sube a carpeta ajena',$$select filas('insert into storage.objects(bucket_id,name) values(''recuerdos'',''00000000-0000-0000-0000-00000000000b/1.jpg'')')$$,'ERROR');
+select t('Push propio',$$select filas('insert into suscripciones_push(endpoint,p256dh,auth) values(''e'',''p'',''a'')')$$,'1');
+select soy('b');
+select t('B no ve respuesta de A aún',$$select count(*) from respuestas$$,'0');
+select t('B sabe que hay 1 lista',$$select respuestas_listas from pregunta_de_hoy()$$,'1');
+select t('B responde',$$select filas('insert into respuestas(fecha,texto) values(hoy(),''también'')')$$,'1');
+select t('B ve ambas',$$select count(*) from respuestas$$,'2');
+select t('B ve la foto',$$select count(*) from fotos$$,'1');
+select t('B no borra foto ajena',$$select filas('delete from fotos')$$,'0');
+select t('B abre botella',$$select filas('update botellas set abierta_en=now()')$$,'1');
+select t('B cuida a Nebula',$$select filas('insert into cuidados(tipo) values(''comida'')')$$,'1');
+select t('B guarda tesoro',$$select filas('insert into tesoros(premio) values(''estrella'')')$$,'1');
+select t('B no ve push ajeno',$$select count(*) from suscripciones_push$$,'0');
+select t('Nadie se suma',$$select filas('insert into miembros(id,nombre,isla) values(auth.uid(),''x'',''derecha'')')$$,'ERROR');
+select t('Borrar álbum deja la foto',$$select filas('delete from albumes')$$,'1');
+select t('Foto sigue',$$select count(*) from fotos where album_id is null$$,'1');
+create or replace function pg_temp.todo(esp text) returns void language plpgsql as $$ declare x text; begin foreach x in array array['miembros','ajustes','albumes','fotos','botellas','preguntas','preguntas_dia','respuestas','cuidados','tesoros','suscripciones_push'] loop perform public.t(current_user||' lee '||x,'select count(*) from public.'||x,esp); end loop; end $$;
+select soy('c');
+select pg_temp.todo('0');
+select t('Intruso: archivos',$$select count(*) from storage.objects$$,'0');
+select t('Intruso: pregunta',$$select count(*) from pregunta_de_hoy()$$,'ERROR');
+select t('Intruso: llave',$$select crear_llave_widget()$$,'ERROR');
+select t('Intruso: insertar',$$select filas('insert into botellas(texto) values(''x'')')$$,'ERROR');
+reset role; select soy(''); set role anon;
+select pg_temp.todo('ERROR');
+select t('Anon: archivos',$$select count(*) from storage.objects$$,'0');
+select t('Anon: función',$$select crear_llave_widget()$$,'ERROR');
+select t('Anon: heartbeat',$$select count(*) from heartbeat$$,'1');
+reset role;
+select count(*) filter(where ok) as pasan, count(*) filter(where not ok) as fallan from _r; select prueba from _r where not ok;

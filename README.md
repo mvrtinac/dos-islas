@@ -9,3 +9,8 @@ App web privada para dos personas, instalable en el iPhone. Los datos viven en S
 - `.github/workflows/mantener.yml`: consulta diaria para que la base gratuita no se pause.
 
 Al publicar cambios, sube el número de `VERSION` en `sw.js`.
+
+## Pruebas
+
+- `bash pruebas/base.sh`: tablas y permisos en un Postgres local.
+- `node pruebas/etapa1.js . /tmp` y `node pruebas/etapa2.js . /tmp`: la app en teléfonos simulados, con un servidor imitado (usa Playwright). Nunca tocan la base real.
