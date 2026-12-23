@@ -46,6 +46,8 @@ input:focus,input:focus-visible{outline:0;box-shadow:none;border-color:var(--azu
 .quien input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
 .quien label:has(:checked){border-color:var(--marino);background:var(--claro)}
 .quien label:has(:focus-visible){outline:3px solid var(--azul);outline-offset:2px}
+.con-ojo{position:relative}.con-ojo input{padding-right:92px}
+#ver{position:absolute;right:4px;top:4px;height:44px;min-width:80px;border-radius:12px;background:var(--claro);font-size:16px}
 .oculto{position:absolute;left:-999px;width:1px;height:1px}
 .boton{width:100%;min-height:52px;border-radius:26px;padding:8px 18px;font-weight:700;font-size:18px;margin-top:18px;background:var(--rosa)}
 .boton.oscuro{background:var(--marino);color:#fff}
@@ -100,7 +102,7 @@ input:focus,input:focus-visible{outline:0;box-shadow:none;border-color:var(--azu
       <!-- Solo para que el iPhone guarde la clave con la cuenta correcta -->
       <input id="cuenta" class="oculto" type="text" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
       <label for="clave">Tu clave secreta</label>
-      <input id="clave" type="password" autocomplete="current-password" required>
+      <div class="con-ojo"><input id="clave" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button type="button" id="ver" aria-pressed="false">Ver</button></div>
       <p class="error" id="error-entrar" role="alert" hidden></p>
       <button class="boton" id="boton-entrar">Entrar</button>
     </form>
@@ -228,6 +230,10 @@ function elegido() { var r = document.querySelector('[name=quien]:checked'); ret
 function elegir() { $('cuenta').value = CONFIG.cuentas[elegido()] || ''; }
 document.querySelectorAll('[name=quien]').forEach(function (r) { r.checked = r.value === leer(K_QUIEN); r.addEventListener('change', elegir); });
 elegir();
+$('ver').addEventListener('click', function () {
+  var v = $('clave').type === 'password'; $('clave').type = v ? 'text' : 'password';
+  this.textContent = v ? 'Ocultar' : 'Ver'; this.setAttribute('aria-pressed', v);
+});
 function errorEntrar(t) { $('error-entrar').textContent = t; $('error-entrar').hidden = !t; }
 async function cerrarSesion(mensaje) {
   saliendo = true;
@@ -252,6 +258,7 @@ $('form-entrar').addEventListener('submit', async function (ev) {
   b.disabled = false; b.textContent = 'Entrar';
   if (r.error) {
     errorEntrar(!navigator.onLine ? 'No hay internet. Conéctate y prueba de nuevo.'
+      : r.error.code === 'email_not_confirmed' ? 'La clave está bien, pero la cuenta quedó sin confirmar en Supabase.'
       : r.error.status === 400 ? 'Esa no es la clave de ' + (elegido() === 'derecha' ? 'Monita' : 'Monito') + '. Revísala y prueba de nuevo.'
       : r.error.status === 429 ? 'Demasiados intentos. Espera unos minutos.'
       : 'El servidor no responde. Prueba de nuevo en un rato.');
