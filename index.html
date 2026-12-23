@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dos islas</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff9fb0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dos islas">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<style>
+@font-face{font-family:Grandstander;src:url(./grandstander.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--marino:#0f1d4d;--hondo:#172c69;--azul:#2b4a9c;--claro:#dfe9ff;--rosa:#ee5f7e;--arena:#f3cf9d;--crema:#fff1d6;--suave:#54629a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--hondo)}
+body{font-family:Grandstander,system-ui,sans-serif;font-weight:600;color:var(--marino);font-size:17px;line-height:1.3;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--marino)}
+#app{position:relative;height:100vh;height:100dvh;max-width:480px;margin:0 auto;overflow:hidden}
+.pantalla{position:absolute;inset:0}
+.escena{position:absolute;inset:0;width:100%;height:100%;display:block}
+.barco{animation:flota 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes flota{50%{transform:translateY(-7px) rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){.barco{animation:none}}
+.cabeza{position:absolute;left:20px;right:78px;top:calc(env(safe-area-inset-top) + 20px)}
+h1{margin:0;font-size:46px;line-height:1;font-weight:800}
+.cabeza p{margin:4px 0 0;font-size:18px;font-weight:700;line-height:1.15}
+.redondo{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 16px);width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:0}
+.hoja{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - env(safe-area-inset-top) - 24px);overflow:auto;background:#fff;border-radius:28px 28px 0 0;padding:24px 20px calc(env(safe-area-inset-bottom) + 22px)}
+.velo{position:absolute;inset:0;background:rgba(10,21,54,.6)}
+h2{margin:0;font-size:28px;line-height:1.1;font-weight:800}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:12px}
+label{display:block;margin:16px 0 6px;font-weight:700}
+input{display:block;width:100%;min-width:0;height:52px;border:2px solid #b9c8ee;border-radius:16px;background:#fff;padding:0 14px;font-size:17px;-webkit-appearance:none;appearance:none;text-align:left}
+input:focus,input:focus-visible{outline:0;box-shadow:none;border-color:var(--azul);background:#f4f7ff}
+.quien{border:0;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.quien legend{padding:0;margin-bottom:8px;font-weight:700}
+.quien label{flex:1;margin:0;position:relative;border:3px solid #b9c8ee;border-radius:22px;padding:10px 8px;text-align:center;font-size:18px;cursor:pointer}
+.quien svg{display:block;width:96px;height:72px;margin:0 auto 4px;overflow:hidden}
+.quien input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}
+.quien label:has(:checked){border-color:var(--marino);background:var(--claro)}
+.quien label:has(:focus-visible){outline:3px solid var(--azul);outline-offset:2px}
+.oculto{position:absolute;left:-999px;width:1px;height:1px}
+.boton{width:100%;min-height:52px;border-radius:26px;padding:8px 18px;font-weight:700;font-size:18px;margin-top:18px;background:var(--rosa)}
+.boton.oscuro{background:var(--marino);color:#fff}
+.boton.plano{background:none;margin-top:6px;text-decoration:underline}
+.boton:disabled{opacity:.6}
+.error{margin:14px 0 0;background:#ffe1e7;border-radius:14px;padding:12px 14px}
+.nota{color:var(--suave);font-size:16px;margin:6px 0 0}
+.aviso{position:absolute;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 20px);z-index:9;background:var(--marino);color:#fff;border-radius:18px;padding:14px 18px;text-align:center}
+.aviso.mal{background:#ffe1e7;color:var(--marino)}
+.pendiente{position:absolute;left:20px;bottom:calc(env(safe-area-inset-bottom) + 18px);background:var(--crema);border-radius:18px;padding:8px 14px;font-size:16px}
+</style>
+</head>
+<body>
+<div id="app">
+  <main class="pantalla" id="mar">
+    <svg class="escena" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dos monitos, cada uno en su isla, y Nebula navegando en un barco entre ellos">
+      <defs>
+        <g id="monito"><g transform="translate(0 0) scale(1)"><path d="M52 178 C50 140 74 128 100 128 C126 128 150 140 148 178 Z" fill="#7a4b38"/><ellipse cx="100" cy="168" rx="26" ry="26" fill="#f3c7a4"/>
+<circle cx="34" cy="86" r="23" fill="#7a4b38"/><circle cx="34" cy="86" r="13" fill="#f3b999"/><circle cx="166" cy="86" r="23" fill="#7a4b38"/><circle cx="166" cy="86" r="13" fill="#f3b999"/>
+<path d="M90 26 C88 12 98 6 106 10 C100 14 102 20 108 26 Z" fill="#7a4b38"/>
+<ellipse cx="100" cy="84" rx="64" ry="62" fill="#8e5a44"/>
+<path d="M100 52 C84 36 50 46 54 80 C56 92 60 96 60 104 C60 130 80 140 100 140 C120 140 140 130 140 104 C140 96 144 92 146 80 C150 46 116 36 100 52 Z" fill="#f8d3b4"/>
+<ellipse cx="80" cy="80" rx="7" ry="9" fill="#2b1a1a"/><ellipse cx="120" cy="80" rx="7" ry="9" fill="#2b1a1a"/><circle cx="83" cy="76" r="2.6" fill="#fff"/><circle cx="123" cy="76" r="2.6" fill="#fff"/>
+<ellipse cx="68" cy="100" rx="9" ry="6" fill="#f29a92"/><ellipse cx="132" cy="100" rx="9" ry="6" fill="#f29a92"/>
+<path d="M95 97 Q100 101 105 97" stroke="#7a4b38" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 110 Q100 128 118 110" stroke="#7a4b38" stroke-width="4.5" fill="none" stroke-linecap="round"/></g></g><g id="monita"><use href="#monito"/><g transform="translate(150 38)"><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(0)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(30)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(60)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(90)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(120)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(150)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(180)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(210)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(240)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(270)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(300)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(330)"/><circle r="9" fill="#5b3140"/><circle r="4.5" fill="#ffd166"/></g></g>
+      </defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9fb0"/><stop offset="1" stop-color="#ffe0cf"/></linearGradient><rect width="390" height="270" fill="url(#sk)"/><circle cx="112" cy="226" r="54" fill="#fff3dc"/><g transform="translate(18 128) scale(0.8)" fill="#fff"><circle cx="20" cy="20" r="16"/><circle cx="44" cy="12" r="20"/><circle cx="70" cy="20" r="16"/><rect x="6" y="18" width="78" height="18" rx="9"/></g><g transform="translate(262 60) scale(0.6)" fill="#fff"><circle cx="20" cy="20" r="16"/><circle cx="44" cy="12" r="20"/><circle cx="70" cy="20" r="16"/><rect x="6" y="18" width="78" height="18" rx="9"/></g><g transform="translate(344 204) scale(0.54)"><path d="M0 -92 L-260 -128 V-50 Z" fill="#fff" opacity=".28"/><path d="M-20 -80 H20 L28 60 H-28 Z" fill="#fff"/><path d="M-22 -48 H22 L24 -14 H-24 Z M-26 20 H26 L28 52 H-28 Z" fill="#ee5f7e"/><rect x="-17" y="-108" width="34" height="30" fill="#ffe3a6"/><path d="M-24 -106 L0 -132 L24 -106 Z" fill="#1b2d6b"/><rect x="-26" y="-82" width="52" height="8" rx="4" fill="#1b2d6b"/></g><path d="M236 262 C250 220 300 214 330 222 C370 214 400 232 420 262 Z" fill="#7cc2a0"/>
+      <use id="lejos" href="#monita" transform="translate(236 164) scale(.42)"/>
+      <path d="M-44 246 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 V366 H-44 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-44 246 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 V366 H-44 Z" fill="#6f97e6"/><path d="M-32 290 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 V410 H-32 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-32 290 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 V410 H-32 Z" fill="#5179d2"/><path d="M-52 344 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 V484 H-52 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-52 344 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 V484 H-52 Z" fill="#3b5fb8"/><path d="M-36 420 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 V560 H-36 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-36 420 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 V560 H-36 Z" fill="#2b4a9c"/>
+      <text id="km" x="20" y="283" font-size="18" font-weight="800" fill="#0f1d4d"></text>
+      <g transform="translate(92 318) scale(.95)"><g class="barco"><path d="M100 4 V160" stroke="#7a4b38" stroke-width="8" stroke-linecap="round"/><path d="M100 6 L138 16 L100 26 Z" fill="#ee5f7e"/><rect x="29" y="31" width="142" height="104" rx="12" fill="#dfe9ff" stroke="#fff" stroke-width="6"/><path d="M100 116 C70 96 68 70 84 68 C93 67 98 73 100 80 C102 73 107 67 116 68 C132 70 130 96 100 116 Z" fill="#ee5f7e"/><g transform="translate(158 80) scale(0.42)"><path d="M48 178 C48 146 72 134 100 134 C128 134 152 146 152 178 Z" fill="#9a9ea8"/><path d="M66 138 Q100 156 134 138" stroke="#ee6f8c" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="translate(100 158) scale(0.75)"><circle r="6" cy="-19" fill="none" stroke="#d99a2b" stroke-width="4"/><circle r="17" fill="#ffd166"/><path d="M-17 1 H17" stroke="#d99a2b" stroke-width="3.5"/><circle cy="7" r="3.6" fill="#26305e"/><path d="M0 9 V16" stroke="#26305e" stroke-width="3"/><ellipse cx="-6" cy="-8" rx="4" ry="3" fill="#fff" opacity=".75"/></g><path d="M40 74 L42 22 Q43 14 51 19 L86 44 Z" fill="#9a9ea8"/><path d="M160 74 L158 22 Q157 14 149 19 L114 44 Z" fill="#9a9ea8"/><path d="M50 58 L51 34 L70 47 Z" fill="#7d818c"/><path d="M150 58 L149 34 L130 47 Z" fill="#7d818c"/>
+<ellipse cx="100" cy="90" rx="66" ry="54" fill="#9a9ea8"/><ellipse cx="76" cy="88" rx="8.5" ry="10.5" fill="#23283a"/><ellipse cx="124" cy="88" rx="8.5" ry="10.5" fill="#23283a"/><circle cx="79" cy="84" r="3.2" fill="#fff"/><circle cx="127" cy="84" r="3.2" fill="#fff"/>
+<path d="M94 101 H106 L100 108 Z" fill="#e58a9c"/><path d="M100 108 Q99 118 88 116 M100 108 Q101 118 112 116" stroke="#23283a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M22 96 L46 100 M22 112 L46 109 M178 96 L154 100 M178 112 L154 109" stroke="#e8eaf0" stroke-width="3" stroke-linecap="round"/></g><path d="M2 154 H246 C242 186 214 200 192 200 H56 C34 200 6 186 2 154 Z" fill="#c4573f"/><path d="M-2 150 H250 V166 H-2 Z" fill="#fff"/><circle cx="84" cy="180" r="6" fill="#fff"/><circle cx="124" cy="180" r="6" fill="#fff"/><circle cx="164" cy="180" r="6" fill="#fff"/></g></g>
+      <path d="M-62 506 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 V676 H-62 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-62 506 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 V676 H-62 Z" fill="#203a82"/><path d="M-40 580 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 V780 H-40 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-40 580 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 V780 H-40 Z" fill="#172c69"/><path d="M-20 780 C20 660 120 640 220 668 C300 690 360 730 410 790 V844 H-20 Z" fill="#f3cf9d"/><path d="M-20 800 C40 690 140 676 230 700 C300 720 350 750 410 800 V844 H-20 Z" fill="#e6b57c"/><g transform="translate(48 574) scale(0.92)"><path d="M-4 0 C10 50 0 90 -14 130 H12 C22 90 22 50 8 0 Z" fill="#9a6447"/><path d="M4 30 l12 4 M4 56 l14 3 M0 82 l15 3 M-6 106 l17 3" stroke="#7a4b38" stroke-width="4"/><path d="M0 0 C20 -34 62 -30 80 10 C54 -8 26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C-20 -34 -62 -30 -80 10 C-54 -8 -26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C16.0 -56 49.6 -52 64.0 -12 C43.2 -30 20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C-16.0 -56 -49.6 -52 -64.0 -12 C-43.2 -30 -20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C12.0 -10 37.199999999999996 -6 48.0 34 C32.4 16 15.6 18 0 0 Z" fill="#2f7460"/><path d="M0 0 C-12.0 -10 -37.199999999999996 -6 -48.0 34 C-32.4 16 -15.6 18 0 0 Z" fill="#2f7460"/><circle cx="-4" cy="7" r="8" fill="#7a4b38"/><circle cx="10" cy="8" r="8" fill="#8e5a44"/></g>
+      <use id="cerca" href="#monito" transform="translate(80 558) scale(.72)"/>
+    </svg>
+    <div id="mar-textos" hidden>
+      <header class="cabeza"><h1 id="dias"></h1><p id="dias-texto"></p></header>
+      <button class="redondo" id="abrir-ajustes" aria-label="Ajustes"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+      <div class="pendiente" id="pendiente" hidden>Un cambio espera conexión</div>
+    </div>
+  </main>
+
+  <section class="pantalla" id="entrar" hidden aria-labelledby="t-entrar">
+    <form class="hoja" id="form-entrar">
+      <h2 id="t-entrar">Nuestras islas</h2>
+      <fieldset class="quien"><legend>¿Quién eres?</legend>
+        <label><input type="radio" name="quien" value="izquierda" required><svg viewBox="0 0 200 150" aria-hidden="true"><use href="#monito"/></svg>Monito</label>
+        <label><input type="radio" name="quien" value="derecha"><svg viewBox="0 0 200 150" aria-hidden="true"><use href="#monita"/></svg>Monita</label>
+      </fieldset>
+      <!-- Solo para que el iPhone guarde la clave con la cuenta correcta -->
+      <input id="cuenta" class="oculto" type="text" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+      <label for="clave">Tu clave secreta</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <p class="error" id="error-entrar" role="alert" hidden></p>
+      <button class="boton" id="boton-entrar">Entrar</button>
+    </form>
+  </section>
+
+  <section class="pantalla" id="ajustes" hidden role="dialog" aria-modal="true" aria-labelledby="t-ajustes">
+    <div class="velo" id="velo"></div>
+    <form class="hoja" id="form-ajustes" novalidate>
+      <h2 id="t-ajustes">Ajustes</h2>
+      <label for="fecha">¿Qué día se ven?</label>
+      <input id="fecha" type="date">
+      <p class="nota">Déjalo vacío si todavía no lo saben.</p>
+      <label for="kms">Kilómetros entre las islas</label>
+      <input id="kms" type="number" inputmode="numeric" min="0" max="40000" step="1">
+      <p class="error" id="error-ajustes" role="alert" hidden></p>
+      <button class="boton" id="guardar">Guardar</button>
+      <button class="boton plano" type="button" id="cerrar">Volver al mar</button>
+      <button class="boton plano" type="button" id="salir">Cerrar sesión</button>
+    </form>
+  </section>
+  <div class="aviso" id="aviso" role="status" hidden></div>
+</div>
+
+<script src="./supabase-js.min.js"></script>
+<script>
+/* ===== CONFIG: se copia desde Supabase > Project Settings > API =====
+   La clave pública (anon/publishable) puede estar aquí: los permisos los pone la base.
+   NUNCA pegar la service_role / secret. */
+var CONFIG = {
+  url: '',
+  clave: '',
+  zona: 'America/Santiago',
+  // Cuentas inventadas (.example no existe en internet: nadie puede recibir correos ahí)
+  cuentas: { izquierda: 'monito@dosislas.example', derecha: 'monita@dosislas.example' }
+};
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var K_SESION = 'di_sesion', K_CACHE = 'di_cache', K_PEND = 'di_pendientes', K_QUIEN = 'di_quien';
+var sb = null, yo = null, datos = { miembro: null, ajustes: null }, saliendo = false;
+
+/* --- Guardado en el teléfono --- */
+function leer(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+function escribir(k, v) {
+  try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; }
+  catch (e) { return false; }
+}
+
+/* --- Avisos visibles --- */
+var reloj;
+function aviso(texto, mal) {
+  var a = $('aviso'); a.textContent = texto; a.className = 'aviso' + (mal ? ' mal' : ''); a.hidden = false;
+  clearTimeout(reloj); reloj = setTimeout(function () { a.hidden = true; }, mal ? 7000 : 3000);
+}
+function sinRed(e) { return !navigator.onLine || !e.status || e.status >= 500 || /fetch|network|load failed/i.test(e.message || ''); }
+
+/* --- Cuenta regresiva: días de calendario en la zona elegida --- */
+function hoy() { return new Intl.DateTimeFormat('en-CA', { timeZone: CONFIG.zona, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+function diasHasta(fecha) { return Math.round((Date.parse(fecha + 'T00:00:00Z') - Date.parse(hoy() + 'T00:00:00Z')) / 864e5); }
+
+function pintar() {
+  var a = datos.ajustes, m = datos.miembro;
+  $('mar-textos').hidden = !yo;
+  $('entrar').hidden = !!yo;
+  $('km').textContent = '';
+  if (!yo) return;
+  // Cada quien se ve cerca, y a su amor en la isla de enfrente
+  var der = m && m.isla === 'derecha';
+  $('cerca').setAttribute('href', der ? '#monita' : '#monito');
+  $('lejos').setAttribute('href', der ? '#monito' : '#monita');
+  if (!a) return;
+  $('km').textContent = a.km.toLocaleString('es-CL') + ' km hasta su isla';
+  var t = 'Pronto', s = 'elijan el día en Ajustes';
+  if (a.fecha_encuentro) {
+    var n = diasHasta(a.fecha_encuentro);
+    if (n > 1) { t = n.toLocaleString('es-CL') + ' días'; s = 'y el barco llega a tu isla'; }
+    else if (n === 1) { t = '1 día'; s = 'y el barco llega a tu isla'; }
+    else if (n === 0) { t = '¡Es hoy!'; s = 'el barco llegó a tu isla'; }
+    else { t = 'Otra vez'; s = 'elijan el próximo día en Ajustes'; }
+  }
+  $('dias').textContent = t; $('dias-texto').textContent = s;
+  $('pendiente').hidden = !leer(K_PEND);
+}
+
+/* --- Traer datos. Lo pendiente en este teléfono manda sobre lo que baja --- */
+async function traer() {
+  if (!yo) return;
+  var r = await Promise.all([
+    sb.from('miembros').select('id,nombre,isla').eq('id', yo).maybeSingle(),
+    sb.from('ajustes').select('km,fecha_encuentro').eq('id', 1).maybeSingle()
+  ]);
+  if (!yo) return;
+  if (r[0].error || r[1].error) {
+    var e = Object.assign({ status: r[0].error ? r[0].status : r[1].status }, r[0].error || r[1].error);
+    aviso(sinRed(e) ? 'Sin conexión. Ves lo último guardado en este teléfono.' : 'No se pudieron traer los datos. Vuelve a intentarlo en un rato.', true);
+    return;
+  }
+  if (!r[0].data) { await cerrarSesion('A esta cuenta todavía le falta el permiso para entrar.'); return; }
+  datos.miembro = r[0].data;
+  datos.ajustes = Object.assign({}, r[1].data, leer(K_PEND));
+  escribir(K_CACHE, Object.assign({ de: yo }, datos));
+  pintar();
+}
+
+/* --- Guardar: primero en el teléfono, después en la nube --- */
+async function subirPendiente() {
+  var p = leer(K_PEND);
+  if (!p || !yo) return 'nada';
+  var r = await sb.from('ajustes').update(Object.assign({ updated_at: new Date().toISOString() }, p)).eq('id', 1).select('km,fecha_encuentro');
+  if (r.error) return sinRed({ status: r.status, message: r.error.message }) ? 'espera' : 'error';
+  if (!r.data.length) return 'error';
+  // Si cambió algo mientras subía, queda pendiente para la próxima
+  if (JSON.stringify(leer(K_PEND)) === JSON.stringify(p)) escribir(K_PEND, null);
+  return 'ok';
+}
+async function sincronizar() {
+  var r = await subirPendiente();
+  if (r === 'ok') aviso('Tu cambio pendiente ya se guardó');
+  if (r === 'error') aviso('Un cambio no se pudo guardar. Sigue en este teléfono.', true);
+  await traer(); pintar();
+}
+
+/* --- Sesión --- */
+function elegido() { var r = document.querySelector('[name=quien]:checked'); return r ? r.value : ''; }
+function elegir() { $('cuenta').value = CONFIG.cuentas[elegido()] || ''; }
+document.querySelectorAll('[name=quien]').forEach(function (r) { r.checked = r.value === leer(K_QUIEN); r.addEventListener('change', elegir); });
+elegir();
+function errorEntrar(t) { $('error-entrar').textContent = t; $('error-entrar').hidden = !t; }
+async function cerrarSesion(mensaje) {
+  saliendo = true;
+  await sb.auth.signOut({ scope: 'local' });
+  yo = null; datos = { miembro: null, ajustes: null };
+  escribir(K_CACHE, null); escribir(K_PEND, null);
+  $('ajustes').hidden = true; pintar(); errorEntrar(mensaje || '');
+  saliendo = false;
+}
+function empezar(id) {
+  yo = id;
+  var c = leer(K_CACHE);
+  if (c && c.de === id) datos = { miembro: c.miembro, ajustes: c.ajustes };
+  pintar();
+}
+
+$('form-entrar').addEventListener('submit', async function (ev) {
+  ev.preventDefault(); errorEntrar('');
+  if (!sb) { errorEntrar('La app todavía no está conectada a su base de datos.'); return; }
+  var b = $('boton-entrar'); b.disabled = true; b.textContent = 'Entrando…';
+  var r = await sb.auth.signInWithPassword({ email: CONFIG.cuentas[elegido()], password: $('clave').value });
+  b.disabled = false; b.textContent = 'Entrar';
+  if (r.error) {
+    errorEntrar(!navigator.onLine ? 'No hay internet. Conéctate y prueba de nuevo.'
+      : r.error.status === 400 ? 'Esa no es la clave de ' + (elegido() === 'derecha' ? 'Monita' : 'Monito') + '. Revísala y prueba de nuevo.'
+      : r.error.status === 429 ? 'Demasiados intentos. Espera unos minutos.'
+      : 'El servidor no responde. Prueba de nuevo en un rato.');
+    return;
+  }
+  $('clave').value = ''; escribir(K_QUIEN, elegido());
+  empezar(r.data.user.id); await sincronizar();
+});
+
+/* --- Ajustes --- */
+function errorAjustes(t) { $('error-ajustes').textContent = t; $('error-ajustes').hidden = !t; }
+function cerrarAjustes() { $('ajustes').hidden = true; $('abrir-ajustes').focus(); }
+$('abrir-ajustes').addEventListener('click', function () {
+  if (!datos.ajustes) { aviso('Todavía no se cargan los datos. Revisa tu conexión.', true); return; }
+  errorAjustes(''); $('fecha').value = datos.ajustes.fecha_encuentro || ''; $('kms').value = datos.ajustes.km;
+  $('ajustes').hidden = false; $('cerrar').focus({ preventScroll: true });
+});
+$('cerrar').addEventListener('click', cerrarAjustes);
+$('velo').addEventListener('click', cerrarAjustes);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('ajustes').hidden) cerrarAjustes(); });
+$('form-ajustes').addEventListener('submit', async function (ev) {
+  ev.preventDefault(); errorAjustes('');
+  var km = Number($('kms').value);
+  if ($('kms').value === '' || !Number.isInteger(km) || km < 0 || km > 40000) { errorAjustes('Los kilómetros van en números enteros, por ejemplo 441.'); return; }
+  if ($('fecha').validity.badInput) { errorAjustes('Esa fecha no está completa.'); return; }
+  var p = { km: km, fecha_encuentro: $('fecha').value || null };
+  var local = escribir(K_PEND, p);
+  datos.ajustes = p; escribir(K_CACHE, Object.assign({ de: yo }, datos)); pintar();
+  var b = $('guardar'); b.disabled = true; b.textContent = 'Guardando…';
+  var r = local ? await subirPendiente() : 'error';
+  b.disabled = false; b.textContent = 'Guardar'; pintar();
+  if (r === 'ok') { cerrarAjustes(); aviso('Guardado para los dos'); }
+  else if (r === 'espera') { cerrarAjustes(); aviso('Sin conexión. Quedó en este teléfono y se subirá solo.', true); }
+  else errorAjustes('No se pudo guardar en la nube. Prueba de nuevo.');
+});
+$('salir').addEventListener('click', async function () {
+  if (leer(K_PEND) && !confirm('Hay un cambio sin subir y se perderá. ¿Cerrar sesión igual?')) return;
+  await cerrarSesion();
+});
+
+/* --- Arranque --- */
+async function iniciar() {
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(function () { /* sin SW la app igual funciona con internet */ });
+  if (!CONFIG.url || !CONFIG.clave) { pintar(); return; }
+  sb = supabase.createClient(CONFIG.url, CONFIG.clave, { auth: { storageKey: K_SESION, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
+  // Sin internet getSession puede fallar al renovar: se usa la sesión guardada para mostrar lo último
+  var guardada = leer(K_SESION);
+  if (guardada && guardada.user) empezar(guardada.user.id); else pintar();
+  sb.auth.onAuthStateChange(function (evento) {
+    if (evento === 'SIGNED_OUT' && yo && !saliendo) {
+      yo = null; pintar(); errorEntrar('Tu sesión venció. Entra de nuevo; tus cambios siguen en este teléfono.');
+    }
+  });
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () { return false; });
+  // Antes de la primera sincronización: sin internet esa puede tardar en rendirse
+  window.addEventListener('online', sincronizar);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { pintar(); if (yo) sincronizar(); } });
+  if (yo) await sincronizar();
+}
+iniciar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Consulta diaria para que el proyecto gratuito de Supabase no se pause.
+# Necesita dos variables en Settings > Secrets and variables > Actions > Variables:
+# SUPABASE_URL y SUPABASE_CLAVE_PUBLICA (la anon/publishable, nunca la secreta).
+name: Mantener despierta la base
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  consulta:
+    if: ${{ vars.SUPABASE_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --fail --silent --show-error "$URL/rest/v1/heartbeat?select=id" -H "apikey: $CLAVE"
+        env:
+          URL: ${{ vars.SUPABASE_URL }}
+          CLAVE: ${{ vars.SUPABASE_CLAVE_PUBLICA }}
