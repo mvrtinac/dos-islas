@@ -3,6 +3,7 @@
 App web privada para dos personas, instalable en el iPhone. Los datos viven en Supabase, detrás de login y permisos por fila; en este repositorio no va ningún dato personal.
 
 - `index.html`: la app. La conexión se configura en `CONFIG`, solo con la clave pública.
+- `mar.mp3`: música de fondo original, hecha para esta app.
 - `supabase/schema.sql`: tablas y permisos. Se ejecuta una vez.
 - `supabase/cuentas.sql`: plantilla para dar acceso a las dos cuentas. Los datos reales se escriben en Supabase, no aquí.
 - `.github/workflows/mantener.yml`: consulta diaria para que la base gratuita no se pause.
