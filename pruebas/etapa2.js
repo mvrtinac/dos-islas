@@ -60,11 +60,11 @@ await a.click('#responder');await a.fill('#nota-texto','Ya falta menos');await a
 await a.click('#ver-botellas');await a.waitForTimeout(200);await a.screenshot({path:OUT+'/s2-7lista.png'});await a.click('#d-botellas [data-cerrar]');
 // borrar
 await a.click('[data-ir=islas]');await a.click('.isla >> nth=1');await a.click('#rejilla button >> nth=0');await a.click('#borrar-foto');await toast(a,'borrada');t('borra foto y archivos',db.fotos.length==2&&arch.size==5);
-await a.click('#editar-isla');await a.click('#borrar-isla');await toast(a,'Isla borrada');t('fotos sobreviven',db.fotos.length==2&&(await a.textContent('#mapa')).includes('Fotos sin isla'));
+await a.click('#editar-isla');await a.click('#borrar-isla');await toast(a,'Isla borrada');await a.waitForFunction(()=>document.querySelector('#mapa').textContent.includes('Fotos sin isla'));t('fotos sobreviven',db.fotos.length==2&&(await a.textContent('#mapa')).includes('Fotos sin isla'));
 // apodos y música
 await a.click('[data-ir=mar]');await a.click('#abrir-ajustes');await a.fill('#apodos','apodo uno, apodo dos,');await a.click('#guardar');await toast(a,'Guardado');t('apodos',db.miembros[1].apodos.join('|')=='apodo uno|apodo dos');
 await a.click('#musica');t('música apagada',(await a.getAttribute('#musica','aria-pressed'))=='false');await a.reload();t('música recordada',(await a.getAttribute('#musica','aria-pressed'))=='false');
-const mus=await a.evaluate(async()=>{const c=new AudioContext(),b=await c.decodeAudioData(await(await fetch('./mar.mp3')).arrayBuffer());const d=b.getChannelData(0),s=c.sampleRate,i=Math.round(.5*s),n=Math.round(51.2*s);let e=0,p=0;for(let k=0;k<2000;k++){e+=Math.abs(d[i+k]-d[i+n+k]);p+=Math.abs(d[i+k])}return [b.duration,e/p]});t('loop cierra '+mus,mus[0]>=51.7&&mus[1]<.35);
+const mus=await a.evaluate(async()=>{const c=new AudioContext(),b=await c.decodeAudioData(await(await fetch('./mar.mp3')).arrayBuffer());const d=b.getChannelData(0),s=c.sampleRate,i=Math.round(.5*s),n=Math.round(64*s);let e=0,p=0;for(let k=0;k<2000;k++){e+=Math.abs(d[i+k]-d[i+n+k]);p+=Math.abs(d[i+k])}return [b.duration,e/p]});t('loop cierra '+mus,mus[0]>=64.5&&mus[1]<.35);
 t('errores JS '+a.errs+b.errs,!a.errs.length&&!b.errs.length);
 for(const p of[a,b])t('sin desborde',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 console.log('etapa 2: pasan',ok,'fallan',mal);await br.close();srv.close()})().catch(e=>{console.log('ERROR',e.message,'pasan',ok);process.exit(1)});

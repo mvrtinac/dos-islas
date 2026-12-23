@@ -859,14 +859,14 @@ async function sonar() {
     var r = await fetch('./mar.mp3'); if (!r.ok) throw new Error('música');
     var f = ctx.createBufferSource(); f.buffer = await ctx.decodeAudioData(await r.arrayBuffer());
     // El archivo trae medio segundo extra a cada lado para que el loop no se corte
-    f.loop = true; f.loopStart = .5; f.loopEnd = 51.7; f.connect(volumen); f.start(0, .5);
-    volumen.gain.linearRampToValueAtTime(conMusica ? .35 : 0, ctx.currentTime + 3);
+    f.loop = true; f.loopStart = .5; f.loopEnd = 64.5; f.connect(volumen); f.start(0, .5);
+    volumen.gain.linearRampToValueAtTime(conMusica ? .3 : 0, ctx.currentTime + 3);
   } catch (e) { if (ctx) ctx.close(); ctx = null; } // sin música la app sigue igual
 }
 document.addEventListener('click', sonar);
 $('musica').addEventListener('click', function (e) {
   e.stopPropagation(); conMusica = !conMusica; escribir(K_MUSICA, conMusica); pintarMusica();
-  if (conMusica) { if (volumen) { volumen.gain.cancelScheduledValues(0); volumen.gain.value = .35; } sonar(); } else if (ctx) ctx.suspend();
+  if (conMusica) { if (volumen) { volumen.gain.cancelScheduledValues(0); volumen.gain.value = .3; } sonar(); } else if (ctx) ctx.suspend();
 });
 pintarMusica();
 
