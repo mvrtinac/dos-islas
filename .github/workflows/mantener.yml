@@ -12,7 +12,8 @@ jobs:
     if: ${{ vars.SUPABASE_URL != '' }}
     runs-on: ubuntu-latest
     steps:
-      - run: curl --fail --silent --show-error "$URL/rest/v1/heartbeat?select=id" -H "apikey: $CLAVE"
+      - run: |
+          curl --fail --silent --show-error "$URL/rest/v1/heartbeat?select=id" -H "apikey: $CLAVE"
         env:
           URL: ${{ vars.SUPABASE_URL }}
           CLAVE: ${{ vars.SUPABASE_CLAVE_PUBLICA }}
