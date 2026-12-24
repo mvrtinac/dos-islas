@@ -3,7 +3,7 @@
 // 3. Toca ▶ aquí: la llave se guarda en el llavero del iPhone, nunca en este archivo.
 // Al poner un widget, el campo "Parameter" elige qué muestra: foto, dias, botella, nebula o km.
 const APP = 'https://mvrtinac.github.io/dos-islas/';
-const SERVIDOR = 'https://vqnqqyaimjvfmauhsepn.supabase.co/functions/v1/widget';
+const SERVIDOR = 'https://vqnqqyaimjvfmauhsepn.supabase.co/functions/v1/widgets';
 const ZONA = 'America/Santiago', LLAVE = 'dos-islas-llave', DIBUJOS = '1'; // subir DIBUJOS si cambian los fondos
 const MARINO = new Color('#0f1d4d'), BLANCO = new Color('#ffffff'), ROSA = new Color('#ffc7d1');
 const fm = FileManager.local(), CARPETA = fm.joinPath(fm.documentsDirectory(), 'dos-islas');
@@ -63,7 +63,7 @@ function nebula(d) {
     });
     return v;
   };
-  const c = n(d.comidas, 20) < 30, j = n(d.juegos, 26) < 30;
+  const c = n(d.comidas || [d.comida].filter(Boolean), 20) < 30, j = n(d.juegos || [d.juego].filter(Boolean), 26) < 30;
   const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: ZONA, hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
   if (h >= 23 || h < 7) return { corto: 'zzz', texto: 'Nebula duerme', duerme: true };
   return c && j ? { corto: 'mimos', texto: 'Quiere mimos' } : c ? { corto: 'hambre', texto: 'Tiene hambre' } : j ? { corto: 'jugar', texto: 'Quiere jugar' } : { corto: 'feliz', texto: 'Está feliz' };

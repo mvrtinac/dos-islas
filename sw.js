@@ -2,7 +2,7 @@
    Red primero y caché de respaldo: con internet siempre baja lo más nuevo.
    Solo guarda archivos de la app; nunca datos ni fotos de Supabase (otro dominio).
    Al publicar cambios, subir el número de VERSION. */
-var VERSION = 'dosislas-8';
+var VERSION = 'dosislas-9';
 var ARCHIVOS = ['./', './index.html', './manifest.json', './supabase-js.min.js', './grandstander.woff2', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(ARCHIVOS); }).then(function () { return self.skipWaiting(); }));

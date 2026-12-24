@@ -5,7 +5,7 @@ App web privada para dos personas, instalable en el iPhone. Los datos viven en S
 - `index.html`: la app. La conexión se configura en `CONFIG`, solo con la clave pública.
 - `supabase/preguntas.sql`: banco de preguntas del día. Se ejecuta en el SQL Editor y se puede repetir.
 - `scriptable/`: código y fondos de los widgets de iPhone (app Scriptable).
-- `supabase/functions/widget/index.ts`: función que valida la llave del teléfono y entrega lo que muestran los widgets. Va con "Verify JWT" apagado.
+- `supabase/functions/widgets/index.ts`: función que valida la llave del teléfono y entrega lo que muestran los widgets. Va con "Verify JWT" apagado.
 - `mar.mp3`: música de fondo original, hecha para esta app.
 - `supabase/schema.sql`: tablas y permisos. Se ejecuta una vez.
 - `supabase/cuentas.sql`: plantilla para dar acceso a las dos cuentas. Los datos reales se escriben en Supabase, no aquí.

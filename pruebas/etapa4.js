@@ -8,7 +8,7 @@ const pedidos=[];const fetchReal=global.fetch;global.fetch=async(u,o)=>{u=new UR
  if(u.pathname.includes('/sign/'))return Response.json({signedURL:'/object/sign/recuerdos/'+u.pathname.split('recuerdos/')[1]+'?token=z'});
  let l=T[u.pathname.split('/').pop()].filter(x=>[...u.searchParams].every(([k,v])=>['select','order','limit'].includes(k)||(v.startsWith('eq.')?String(x[k])==v.slice(3):v.startsWith('neq.')?x[k]!=v.slice(4):v=='is.true'?x[k]===true:v=='is.null'?x[k]==null:false)));
  if(u.searchParams.get('order'))l=[...l].sort((a,b)=>a.created_at<b.created_at?1:-1);const c=u.searchParams.get('select').split(',');return Response.json(l.slice(0,+(u.searchParams.get('limit')||1e3)).map(x=>Object.fromEntries(c.map(k=>[k,x[k]??null]))))};
-eval(fs.readFileSync(path.join(R,'supabase/functions/widget/index.ts'),'utf8'));
+eval(fs.readFileSync(path.join(R,'supabase/functions/widgets/index.ts'),'utf8'));
 const llamar=(ll,m)=>atender(new Request('https://f/widget',{method:m||'POST',headers:ll?{'x-llave':ll}:{}}));
 // Imitador de Scriptable en el navegador
 const shim=()=>{const px=n=>n+'px';class Color{constructor(h,a=1){this.c=h+Math.round(a*255).toString(16).padStart(2,'0')}}class Size{constructor(w,h){this.width=w;this.height=h}}class Rect{constructor(x,y,w,h){Object.assign(this,{x,y,w,h})}}
@@ -44,7 +44,7 @@ falla=1;t('error sin detalles',(await(await llamar(LL)).text())=='{"error":"serv
 const br=await chromium.launch(),x=await br.newContext({viewport:{width:760,height:900},timezoneId:'America/Santiago'}),p=await x.newPage();p.on('pageerror',e=>t('error '+e,false));let corte=0,est=null;const cod=fs.readFileSync(path.join(R,'scriptable/dos-islas.js'),'utf8');
 const foto=await(async()=>{const q=await br.newPage({viewport:{width:480,height:640}});await q.setContent('<body style="margin:0;height:100vh;background:radial-gradient(circle at 50% 45%,#ffd166 0 25%,#7cc2a0 26%,#2b4a9c)">');const b=await q.screenshot({type:'jpeg'});await q.close();return b})();
 await x.route('**/*',async r=>{const u=r.request().url(),h={'access-control-allow-origin':'*','access-control-allow-headers':'*'};if(corte)return r.abort();if(r.request().method()=='OPTIONS')return r.fulfill({status:204,headers:h});
- if(u.includes('/functions/v1/widget')){if(est)return r.fulfill({status:est,headers:h,body:'{}'});const z=await llamar(r.request().headers()['x-llave']);return r.fulfill({status:z.status,headers:h,contentType:'application/json',body:await z.text()})}
+ if(u.includes('/functions/v1/widgets')){if(est)return r.fulfill({status:est,headers:h,body:'{}'});const z=await llamar(r.request().headers()['x-llave']);return r.fulfill({status:z.status,headers:h,contentType:'application/json',body:await z.text()})}
  if(u.includes('base/storage'))return r.fulfill({status:200,headers:h,contentType:'image/jpeg',body:foto});
  if(u.includes('/dos-islas/scriptable/')){const f=path.join(R,'scriptable',new URL(u).pathname.split('/').pop());return r.fulfill({status:fs.existsSync(f)?200:404,headers:h,body:fs.existsSync(f)?fs.readFileSync(f):''})}
  if(u.startsWith('http://w/'))return r.fulfill({contentType:u.endsWith('woff2')?'font/woff2':'text/html',body:u.endsWith('woff2')?fs.readFileSync(path.join(R,'grandstander.woff2')):'<style>@font-face{font-family:Grandstander;src:url(/g.woff2);font-weight:100 900}body{margin:12px;background:#54629a;display:flex;flex-wrap:wrap;gap:12px;align-content:flex-start}</style>'});r.abort()});

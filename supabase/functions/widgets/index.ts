@@ -1,4 +1,4 @@
-// Dos islas · función "widget". Entrega lo justo para pintar los widgets.
+// Dos islas · función "widgets". Entrega lo justo para pintar los widgets.
 // No usa sesión: cada teléfono manda su propia llave y aquí se compara su huella.
 // En Supabase hay que apagar "Verify JWT" en esta función, porque la llave no es un JWT.
 // La clave secreta la pone Supabase solo en el servidor: no se copia ni se escribe aquí.
