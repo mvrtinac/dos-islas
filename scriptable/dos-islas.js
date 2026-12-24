@@ -53,10 +53,17 @@ function cuando(iso) {
   if (dia(f) === dia(new Date(Date.now() - 864e5))) return 'ayer ' + h;
   return new Intl.DateTimeFormat('es-CL', { timeZone: ZONA, day: 'numeric', month: 'short' }).format(f);
 }
-// Las mismas horas que usa la app
+// La misma cuenta que usa la app
 function nebula(d) {
-  const n = (iso, dura) => iso ? 100 - (Date.now() - Date.parse(iso)) / 36e5 / dura * 100 : 40;
-  const c = n(d.comida, 20) < 30, j = n(d.juego, 26) < 30;
+  const n = (veces, dura) => { // cada bocado o rato de pelota suma 25 y baja con las horas
+    let v = 40, antes = 0;
+    veces.map((x) => Date.parse(x)).sort((a, b) => a - b).concat(0).forEach((h) => {
+      const t = h || Date.now(); if (antes) v = Math.max(0, v - Math.max(0, t - antes) / 36e5 / dura * 100);
+      if (h) v = Math.min(100, v + 25); antes = t;
+    });
+    return v;
+  };
+  const c = n(d.comidas, 20) < 30, j = n(d.juegos, 26) < 30;
   const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: ZONA, hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
   if (h >= 23 || h < 7) return { corto: 'zzz', texto: 'Nebula duerme', duerme: true };
   return c && j ? { corto: 'mimos', texto: 'Quiere mimos' } : c ? { corto: 'hambre', texto: 'Tiene hambre' } : j ? { corto: 'jugar', texto: 'Quiere jugar' } : { corto: 'feliz', texto: 'Está feliz' };

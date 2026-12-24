@@ -3,7 +3,7 @@ const {chromium,devices}=require('playwright'),http=require('http'),fs=require('
 const [,,R,OUT]=process.argv;const res={ok:0,mal:0};const t=(n,c)=>{c?res.ok++:(res.mal++,console.log('FALLA',n))};
 const mime={html:'text/html',js:'text/javascript',json:'application/json',png:'image/png',woff2:'font/woff2',mp3:'audio/mpeg'};
 const srv=http.createServer((q,r)=>{let f=q.url.split('?')[0];if(f=='/')f='/index.html';f=path.join(R,f);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}let b=fs.readFileSync(f);
- if(f.endsWith('index.html'))b=b.toString().replace(/  url: '.*'/,"  url: 'https://prueba.supabase.co'").replace(/  clave: '.*'/,"  clave: 'publica'");r.writeHead(200,{'content-type':mime[f.split('.').pop()]});r.end(b)});
+ if(f.endsWith('index.html'))b=b.toString().replace(/  url: '.*'/,"  url: 'https://prueba.supabase.co'").replace(/  clave: '.*'/,"  clave: 'publica'").replace(/\}\)\(\);\s*<\/script>(?![\s\S]*<script)/,";window.E=function(c){return eval(c)};\n})();</script>");r.writeHead(200,{'content-type':mime[f.split('.').pop()]});r.end(b)});
 // Base en memoria compartida por los dos teléfonos
 const db={miembros:[{id:'a',nombre:'Monito',isla:'izquierda',apodos:['apodo tres']},{id:'b',nombre:'Monita',isla:'derecha',apodos:[]}],ajustes:[{id:1,km:441,fecha_encuentro:null}],albumes:[],fotos:[],botellas:[],pregunta:null,respuestas:[],cuidados:[],tesoros:[]},arch=new Map();let seq=0;
 const mk=async(b,dev,quien,ctl)=>{const {defaultBrowserType,...d}=devices[dev];const x=await b.newContext({...d,locale:'es-CL'});const p=await x.newPage();p.setDefaultTimeout(9000);p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));p.on('dialog',e=>e.accept());

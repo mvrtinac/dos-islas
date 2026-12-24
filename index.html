@@ -132,14 +132,27 @@ textarea:focus,select:focus{outline:0;border-color:var(--azul);background:#f4f7f
 .globo small{display:block;font-size:15px}.globo p{margin:2px 0 0;font-size:18px;font-weight:700;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere}
 #luz{opacity:0;transition:opacity 1.6s ease-out}.encendido #luz{opacity:.6}
 #lista-anteriores h3{margin:22px 0 0;font-size:18px;line-height:1.2}
-.barra-n{display:flex;align-items:center;gap:12px;margin-bottom:12px}.barra-n>i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center}.barra-n>div{flex:1}.barra-n small{font-size:15px}
+.barras{display:grid;grid-template-columns:1fr 1fr;gap:16px}.barra-n>i{display:none}.barra-n small{display:block;font-size:14px;line-height:1.2;margin-top:4px;min-height:17px}.barra-n .fila{display:block}
+.barra-n>div{display:flex;flex-direction:column}.barra-n small{order:2}.barra-n .fila{display:contents}
+#guia{margin:12px 0 8px}
+.plato{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--claro);border-radius:22px;padding:6px}
+.comida{min-width:0;min-height:0;aspect-ratio:1;padding:6px;background:none;border-radius:16px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}.comida svg{width:100%;height:100%;pointer-events:none}.comida.fuera svg{opacity:.25}
+#bocado{position:fixed;left:0;top:0;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:30;pointer-events:none}
+#pelota{touch-action:none;cursor:grab;outline-offset:-6px}#toques{font-variant-numeric:tabular-nums}
+.ojos-feliz,.ojos-duerme,.boca-abierta,.duerme .ojos,.feliz .ojos,.abre .boca,.mastica .boca{display:none}
+.duerme .ojos-duerme,.feliz .ojos-feliz,.abre .boca-abierta,.mastica .boca-abierta{display:inline}.duerme .ojos-feliz{display:none}
+#ojos,#cabeza{transition:transform .12s ease-out}.boca-abierta,#cabeza{transform-box:fill-box;transform-origin:50% 60%}
+.mastica .boca-abierta{animation:mastica .28s ease-in-out infinite alternate}@keyframes mastica{to{transform:scaleY(.2)}}
+.no #cabeza{animation:no .25s ease-in-out 3}@keyframes no{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.golpe #cabeza{animation:golpe .25s ease-out}@keyframes golpe{40%{transform:translateY(-9px)}}
+#migas circle{animation:miga .8s ease-in forwards}@keyframes miga{to{transform:translate(var(--x),70px);opacity:0}}
 .nivel{height:12px;border-radius:6px;background:var(--claro);margin-top:5px;overflow:hidden}.nivel span{display:block;height:100%;border-radius:6px;background:var(--marino);transition:width .8s ease-out}
 .ir-tesoro{width:100%;min-height:62px;margin-top:14px;border-radius:18px;background:var(--crema);display:flex;align-items:center;gap:12px;padding:8px 14px;text-align:left;font-weight:700;line-height:1.2}.ir-tesoro small{display:block;font-size:15px;font-weight:600}
 #tocar-gata{cursor:pointer;outline-offset:-4px}
 #corazones path{animation:sube 1.5s ease-out forwards}
 @keyframes sube{0%{opacity:0;transform:translateY(16px)}25%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
-.salta #gata-uso{animation:salto .5s ease-out 2}@keyframes salto{50%{translate:0 -16px}}
-@media (prefers-reduced-motion:reduce){#corazones path,.salta #gata-uso{animation:none}#corazones{display:none}}
+
+@media (prefers-reduced-motion:reduce){#corazones path,.mastica .boca-abierta,.no #cabeza,.golpe #cabeza{animation:none}#corazones,#migas{display:none}}
 nav button{position:relative}
 .punto{position:absolute;top:4px;left:calc(50% + 9px);width:12px;height:12px;border-radius:50%;background:var(--rosa);border:2px solid #fff}
 #d-tesoro{position:fixed;inset:0;width:100%;max-width:480px;height:100dvh;margin:0 auto;background:var(--azul);overflow:auto}
@@ -179,19 +192,7 @@ nav button{position:relative}
 <ellipse cx="80" cy="80" rx="7" ry="9" fill="#2b1a1a"/><ellipse cx="120" cy="80" rx="7" ry="9" fill="#2b1a1a"/><circle cx="83" cy="76" r="2.6" fill="#fff"/><circle cx="123" cy="76" r="2.6" fill="#fff"/>
 <ellipse cx="68" cy="100" rx="9" ry="6" fill="#f29a92"/><ellipse cx="132" cy="100" rx="9" ry="6" fill="#f29a92"/>
 <path d="M95 97 Q100 101 105 97" stroke="#7a4b38" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 110 Q100 128 118 110" stroke="#7a4b38" stroke-width="4.5" fill="none" stroke-linecap="round"/></g></g><g id="monita"><use href="#monito"/><g transform="translate(150 38)"><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(0)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(30)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(60)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(90)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(120)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(150)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(180)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(210)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(240)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(270)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(300)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(330)"/><circle r="9" fill="#5b3140"/><circle r="4.5" fill="#ffd166"/></g></g>
-<g id="gata"><g transform="translate(0 0) scale(1)"><path d="M146 226 C196 232 204 178 180 160" stroke="#9a9ea8" stroke-width="18" fill="none" stroke-linecap="round"/>
-<path d="M52 240 C40 190 60 136 100 136 C140 136 160 190 148 240 Z" fill="#9a9ea8"/><path d="M140 178 C152 200 152 224 148 240 H120 C122 214 126 192 140 178 Z" fill="#7d818c" opacity=".45"/>
-<path d="M100 196 V238" stroke="#7d818c" stroke-width="4"/><ellipse cx="80" cy="240" rx="23" ry="12" fill="#9a9ea8"/><ellipse cx="120" cy="240" rx="23" ry="12" fill="#9a9ea8"/><path d="M74 236 V244 M84 236 V244 M116 236 V244 M126 236 V244" stroke="#7d818c" stroke-width="3" stroke-linecap="round"/>
-<path d="M62 142 Q100 164 138 142" stroke="#ee6f8c" stroke-width="11" fill="none" stroke-linecap="round"/><g transform="translate(100 167) scale(0.95)"><circle r="6" cy="-19" fill="none" stroke="#d99a2b" stroke-width="4"/><circle r="17" fill="#ffd166"/><path d="M-17 1 H17" stroke="#d99a2b" stroke-width="3.5"/><circle cy="7" r="3.6" fill="#26305e"/><path d="M0 9 V16" stroke="#26305e" stroke-width="3"/><ellipse cx="-6" cy="-8" rx="4" ry="3" fill="#fff" opacity=".75"/></g><path d="M40 74 L42 22 Q43 14 51 19 L86 44 Z" fill="#9a9ea8"/><path d="M160 74 L158 22 Q157 14 149 19 L114 44 Z" fill="#9a9ea8"/><path d="M50 58 L51 34 L70 47 Z" fill="#7d818c"/><path d="M150 58 L149 34 L130 47 Z" fill="#7d818c"/>
-<ellipse cx="100" cy="90" rx="66" ry="54" fill="#9a9ea8"/><ellipse cx="76" cy="88" rx="8.5" ry="10.5" fill="#23283a"/><ellipse cx="124" cy="88" rx="8.5" ry="10.5" fill="#23283a"/><circle cx="79" cy="84" r="3.2" fill="#fff"/><circle cx="127" cy="84" r="3.2" fill="#fff"/>
-<path d="M94 101 H106 L100 108 Z" fill="#e58a9c"/><path d="M100 108 Q99 118 88 116 M100 108 Q101 118 112 116" stroke="#23283a" stroke-width="4" fill="none" stroke-linecap="round"/>
-<path d="M22 96 L46 100 M22 112 L46 109 M178 96 L154 100 M178 112 L154 109" stroke="#e8eaf0" stroke-width="3" stroke-linecap="round"/></g></g><g id="gata-duerme"><g transform="translate(0 0) scale(1)"><path d="M146 226 C196 232 204 178 180 160" stroke="#9a9ea8" stroke-width="18" fill="none" stroke-linecap="round"/>
-<path d="M52 240 C40 190 60 136 100 136 C140 136 160 190 148 240 Z" fill="#9a9ea8"/><path d="M140 178 C152 200 152 224 148 240 H120 C122 214 126 192 140 178 Z" fill="#7d818c" opacity=".45"/>
-<path d="M100 196 V238" stroke="#7d818c" stroke-width="4"/><ellipse cx="80" cy="240" rx="23" ry="12" fill="#9a9ea8"/><ellipse cx="120" cy="240" rx="23" ry="12" fill="#9a9ea8"/><path d="M74 236 V244 M84 236 V244 M116 236 V244 M126 236 V244" stroke="#7d818c" stroke-width="3" stroke-linecap="round"/>
-<path d="M62 142 Q100 164 138 142" stroke="#ee6f8c" stroke-width="11" fill="none" stroke-linecap="round"/><g transform="translate(100 167) scale(0.95)"><circle r="6" cy="-19" fill="none" stroke="#d99a2b" stroke-width="4"/><circle r="17" fill="#ffd166"/><path d="M-17 1 H17" stroke="#d99a2b" stroke-width="3.5"/><circle cy="7" r="3.6" fill="#26305e"/><path d="M0 9 V16" stroke="#26305e" stroke-width="3"/><ellipse cx="-6" cy="-8" rx="4" ry="3" fill="#fff" opacity=".75"/></g><path d="M40 74 L42 22 Q43 14 51 19 L86 44 Z" fill="#9a9ea8"/><path d="M160 74 L158 22 Q157 14 149 19 L114 44 Z" fill="#9a9ea8"/><path d="M50 58 L51 34 L70 47 Z" fill="#7d818c"/><path d="M150 58 L149 34 L130 47 Z" fill="#7d818c"/>
-<ellipse cx="100" cy="90" rx="66" ry="54" fill="#9a9ea8"/><path d="M68 90 Q77 98 86 90 M114 90 Q123 98 132 90" stroke="#23283a" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path d="M94 101 H106 L100 108 Z" fill="#e58a9c"/><path d="M100 108 Q99 118 88 116 M100 108 Q101 118 112 116" stroke="#23283a" stroke-width="4" fill="none" stroke-linecap="round"/>
-<path d="M22 96 L46 100 M22 112 L46 109 M178 96 L154 100 M178 112 L154 109" stroke="#e8eaf0" stroke-width="3" stroke-linecap="round"/></g></g><g id="cofre"><g transform="scale(1)"><path d="M8 38 Q8 8 50 8 Q92 8 92 38 Z" fill="#9a5a3c"/><path d="M8 38 H92 V80 Q92 84 88 84 H12 Q8 84 8 80 Z" fill="#b8704b"/><path d="M8 38 H92 V46 H8 Z M22 38 H31 V84 H22 Z M69 38 H78 V84 H69 Z" fill="#ffd166"/><rect x="42" y="38" width="16" height="20" rx="4" fill="#ffd166"/><circle cx="50" cy="47" r="3.5" fill="#0f1d4d"/></g></g><g id="p-estrella"><path d="M30 4 Q34 20 38 21 Q52 20 57 24 Q48 33 43 37 Q45 50 45 56 Q34 51 30 46 Q24 51 15 56 Q15 50 17 37 Q10 32 3 24 Q8 20 22 21 Q26 18 30 4 Z" fill="#f2805a"/><g fill="#ffd9a8"><circle cx="30" cy="20" r="2.4"/><circle cx="30" cy="32" r="3"/><circle cx="42" cy="28" r="2.4"/><circle cx="18" cy="28" r="2.4"/><circle cx="37" cy="43" r="2.4"/><circle cx="23" cy="43" r="2.4"/></g></g><g id="p-concha"><path d="M30 54 L22 48 C4 40 2 24 10 15 C15 9 21 9 24 11 C27 7 33 7 36 11 C39 9 45 9 50 15 C58 24 56 40 38 48 Z" fill="#ffc7d1"/><path d="M30 48 V14 M27 48 L15 20 M33 48 L45 20" stroke="#ee7f97" stroke-width="3" stroke-linecap="round" fill="none"/></g><g id="p-gerbera"><path d="M30 30 V58" stroke="#3f8f74" stroke-width="4" stroke-linecap="round"/><g transform="translate(30 23) scale(.74)"><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(0)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(30)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(60)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(90)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(120)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(150)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(180)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(210)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(240)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(270)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(300)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(330)"/><circle r="9" fill="#5b3140"/><circle r="4.5" fill="#ffd166"/></g></g><g id="p-cangrejo"><path d="M14 40 L6 48 M18 45 L12 54 M46 40 L54 48 M42 45 L48 54 M16 32 L9 22 M44 32 L51 22" stroke="#d3483f" stroke-width="4" stroke-linecap="round"/><circle cx="9" cy="17" r="7" fill="#e8584e"/><circle cx="51" cy="17" r="7" fill="#e8584e"/><path d="M9 17 L6 7 M9 17 L14 8 M51 17 L46 8 M51 17 L54 7" stroke="#fff1d6" stroke-width="2.4"/><ellipse cx="30" cy="38" rx="19" ry="14" fill="#e8584e"/><circle cx="24" cy="26" r="5" fill="#fff"/><circle cx="36" cy="26" r="5" fill="#fff"/><circle cx="25" cy="26" r="2.4" fill="#0f1d4d"/><circle cx="35" cy="26" r="2.4" fill="#0f1d4d"/><path d="M25 41 Q30 46 35 41" stroke="#7c211c" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><g id="p-lana"><path d="M44 46 Q52 58 58 50" stroke="#ee5f7e" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="28" cy="32" r="22" fill="#ee5f7e"/><path d="M10 22 Q30 24 43 46 M18 13 Q38 20 48 38 M8 36 Q22 38 32 53 M34 11 Q22 26 12 46" stroke="#ffb3c1" stroke-width="3" fill="none" stroke-linecap="round"/></g><g id="p-pescadito"><path d="M44 30 L57 18 V44 Z" fill="#4f86d9"/><ellipse cx="27" cy="31" rx="23" ry="15" fill="#6fa3ee"/><path d="M22 20 Q30 31 22 43 M31 20 Q39 31 31 43" stroke="#4f86d9" stroke-width="3" fill="none"/><circle cx="13" cy="28" r="3.2" fill="#0f1d4d"/></g><g id="p-raton"><path d="M48 42 Q60 40 56 28" stroke="#c98f9a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M4 42 Q12 20 32 20 Q50 22 50 46 Q50 48 47 48 H9 Q4 47 4 42 Z" fill="#d9d3cd"/><circle cx="27" cy="20" r="8" fill="#d9d3cd"/><circle cx="27" cy="20" r="4.5" fill="#f3b3bf"/><circle cx="16" cy="35" r="2.6" fill="#0f1d4d"/><circle cx="5" cy="42" r="3" fill="#ee5f7e"/></g><g id="p-cojin"><path d="M6 20 Q30 12 54 20 Q50 34 54 48 Q30 56 6 48 Q10 34 6 20 Z" fill="#8a7bd8"/><path d="M30 43 C19 36 19 27 25 27 C28 27 30 30 30 32 C30 30 32 27 35 27 C41 27 41 36 30 43 Z" fill="#fff"/><g fill="#ffd166"><circle cx="6" cy="20" r="4"/><circle cx="54" cy="20" r="4"/><circle cx="6" cy="48" r="4"/><circle cx="54" cy="48" r="4"/></g></g></defs></svg>
+<g id="c-salmon"><path d="M44 30 L58 17 V43 Z" fill="#e8745a"/><ellipse cx="27" cy="30" rx="24" ry="16" fill="#f58f73"/><path d="M20 17 Q30 30 20 43 M31 16 Q40 30 31 44" stroke="#ffd3c4" stroke-width="3.5" fill="none"/><circle cx="12" cy="27" r="3" fill="#0f1d4d"/></g><g id="c-leche"><path d="M16 22 L22 8 H38 L44 22 V54 Q44 57 41 57 H19 Q16 57 16 54 Z" fill="#fff" stroke="#9db3e6" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 30 H44 V46 H16 Z" fill="#6fa3ee"/><path d="M22 8 H38 V3 H22 Z" fill="#ee5f7e"/><path d="M30 43 C23 38 24 33 27 33 C29 33 30 35 30 35 C30 35 31 33 33 33 C36 33 37 38 30 43 Z" fill="#fff"/></g><g id="c-pollo"><path d="M33 35 L47 49" stroke="#fff3dc" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="47" r="5.5" fill="#fff3dc"/><circle cx="45" cy="53" r="5.5" fill="#fff3dc"/><path d="M8 26 C4 10 20 2 32 9 C44 17 45 32 36 38 C26 44 11 41 8 26 Z" fill="#c9783f"/><path d="M15 23 C15 15 21 12 26 13" stroke="#eab27c" stroke-width="4" fill="none" stroke-linecap="round"/></g><g id="c-camaron"><path d="M46 14 C24 4 6 18 9 35 C12 51 30 55 40 47 L36 37 C29 41 23 38 23 31 C23 23 33 20 46 25 Z" fill="#f58aa2"/><path d="M40 47 L52 42 L50 55 Z" fill="#ee5f7e"/><path d="M33 11 L31 21 M19 14 L25 24 M9 28 L23 30 M14 44 L25 37" stroke="#ffd0da" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="18" r="2.4" fill="#0f1d4d"/><path d="M46 14 Q54 10 57 3 M46 17 Q55 16 59 11" stroke="#ee5f7e" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><g id="c-galleta"><path d="M30 10 C20 -2 4 8 8 24 C11 38 24 47 30 55 C36 47 49 38 52 24 C56 8 40 -2 30 10 Z" fill="#dfa566" stroke="#b97f45" stroke-width="2.5"/><g fill="#7a4b38"><circle cx="19" cy="19" r="3.4"/><circle cx="38" cy="16" r="3.4"/><circle cx="29" cy="28" r="3.4"/><circle cx="41" cy="29" r="3"/><circle cx="29" cy="42" r="3"/><circle cx="18" cy="32" r="2.6"/></g></g><g id="cofre"><g transform="scale(1)"><path d="M8 38 Q8 8 50 8 Q92 8 92 38 Z" fill="#9a5a3c"/><path d="M8 38 H92 V80 Q92 84 88 84 H12 Q8 84 8 80 Z" fill="#b8704b"/><path d="M8 38 H92 V46 H8 Z M22 38 H31 V84 H22 Z M69 38 H78 V84 H69 Z" fill="#ffd166"/><rect x="42" y="38" width="16" height="20" rx="4" fill="#ffd166"/><circle cx="50" cy="47" r="3.5" fill="#0f1d4d"/></g></g><g id="p-estrella"><path d="M30 4 Q34 20 38 21 Q52 20 57 24 Q48 33 43 37 Q45 50 45 56 Q34 51 30 46 Q24 51 15 56 Q15 50 17 37 Q10 32 3 24 Q8 20 22 21 Q26 18 30 4 Z" fill="#f2805a"/><g fill="#ffd9a8"><circle cx="30" cy="20" r="2.4"/><circle cx="30" cy="32" r="3"/><circle cx="42" cy="28" r="2.4"/><circle cx="18" cy="28" r="2.4"/><circle cx="37" cy="43" r="2.4"/><circle cx="23" cy="43" r="2.4"/></g></g><g id="p-concha"><path d="M30 54 L22 48 C4 40 2 24 10 15 C15 9 21 9 24 11 C27 7 33 7 36 11 C39 9 45 9 50 15 C58 24 56 40 38 48 Z" fill="#ffc7d1"/><path d="M30 48 V14 M27 48 L15 20 M33 48 L45 20" stroke="#ee7f97" stroke-width="3" stroke-linecap="round" fill="none"/></g><g id="p-gerbera"><path d="M30 30 V58" stroke="#3f8f74" stroke-width="4" stroke-linecap="round"/><g transform="translate(30 23) scale(.74)"><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(0)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(30)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(60)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(90)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(120)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(150)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(180)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(210)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(240)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(270)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(300)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(330)"/><circle r="9" fill="#5b3140"/><circle r="4.5" fill="#ffd166"/></g></g><g id="p-cangrejo"><path d="M14 40 L6 48 M18 45 L12 54 M46 40 L54 48 M42 45 L48 54 M16 32 L9 22 M44 32 L51 22" stroke="#d3483f" stroke-width="4" stroke-linecap="round"/><circle cx="9" cy="17" r="7" fill="#e8584e"/><circle cx="51" cy="17" r="7" fill="#e8584e"/><path d="M9 17 L6 7 M9 17 L14 8 M51 17 L46 8 M51 17 L54 7" stroke="#fff1d6" stroke-width="2.4"/><ellipse cx="30" cy="38" rx="19" ry="14" fill="#e8584e"/><circle cx="24" cy="26" r="5" fill="#fff"/><circle cx="36" cy="26" r="5" fill="#fff"/><circle cx="25" cy="26" r="2.4" fill="#0f1d4d"/><circle cx="35" cy="26" r="2.4" fill="#0f1d4d"/><path d="M25 41 Q30 46 35 41" stroke="#7c211c" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><g id="p-lana"><path d="M44 46 Q52 58 58 50" stroke="#ee5f7e" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="28" cy="32" r="22" fill="#ee5f7e"/><path d="M10 22 Q30 24 43 46 M18 13 Q38 20 48 38 M8 36 Q22 38 32 53 M34 11 Q22 26 12 46" stroke="#ffb3c1" stroke-width="3" fill="none" stroke-linecap="round"/></g><g id="p-pescadito"><path d="M44 30 L57 18 V44 Z" fill="#4f86d9"/><ellipse cx="27" cy="31" rx="23" ry="15" fill="#6fa3ee"/><path d="M22 20 Q30 31 22 43 M31 20 Q39 31 31 43" stroke="#4f86d9" stroke-width="3" fill="none"/><circle cx="13" cy="28" r="3.2" fill="#0f1d4d"/></g><g id="p-raton"><path d="M48 42 Q60 40 56 28" stroke="#c98f9a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M4 42 Q12 20 32 20 Q50 22 50 46 Q50 48 47 48 H9 Q4 47 4 42 Z" fill="#d9d3cd"/><circle cx="27" cy="20" r="8" fill="#d9d3cd"/><circle cx="27" cy="20" r="4.5" fill="#f3b3bf"/><circle cx="16" cy="35" r="2.6" fill="#0f1d4d"/><circle cx="5" cy="42" r="3" fill="#ee5f7e"/></g><g id="p-cojin"><path d="M6 20 Q30 12 54 20 Q50 34 54 48 Q30 56 6 48 Q10 34 6 20 Z" fill="#8a7bd8"/><path d="M30 43 C19 36 19 27 25 27 C28 27 30 30 30 32 C30 30 32 27 35 27 C41 27 41 36 30 43 Z" fill="#fff"/><g fill="#ffd166"><circle cx="6" cy="20" r="4"/><circle cx="54" cy="20" r="4"/><circle cx="6" cy="48" r="4"/><circle cx="54" cy="48" r="4"/></g></g></defs></svg>
 <div id="app">
   <main class="pantalla" id="mar">
     <svg class="escena" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dos monitos, cada uno en su isla, y Nebula navegando en un barco entre ellos">
@@ -249,10 +250,15 @@ nav button{position:relative}
   </main>
 
   <main class="pantalla escena-hoja" id="nebula" hidden>
-    <div class="cuadro"><svg viewBox="0 0 390 470" width="100%" role="img" aria-label="Nebula, una gata gris con collar de cascabel, sentada en su isla" style="display:block"><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9fb0"/><stop offset="1" stop-color="#ffe0cf"/></linearGradient><rect width="390" height="290" fill="url(#sk2)"/><circle cx="318" cy="150" r="42" fill="#fff3dc"/><g transform="translate(20 150) scale(0.85)" fill="#fff"><circle cx="20" cy="20" r="16"/><circle cx="44" cy="12" r="20"/><circle cx="70" cy="20" r="16"/><rect x="6" y="18" width="78" height="18" rx="9"/></g><path d="M-44 222 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 V312 H-44 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-44 222 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 V312 H-44 Z" fill="#6f97e6"/><path d="M-36 258 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 V478 H-36 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-36 258 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 V478 H-36 Z" fill="#3b5fb8"/><path d="M-20 480 C-10 340 90 318 195 318 C300 318 400 340 410 480 Z" fill="#f3cf9d"/><path d="M-20 480 C10 370 110 352 195 352 C290 352 380 370 410 480 Z" fill="#e6b57c"/><g transform="translate(366 214) scale(-.95 .95)"><path d="M-4 0 C10 50 0 90 -14 130 H12 C22 90 22 50 8 0 Z" fill="#9a6447"/><path d="M4 30 l12 4 M4 56 l14 3 M0 82 l15 3 M-6 106 l17 3" stroke="#7a4b38" stroke-width="4"/><path d="M0 0 C20 -34 62 -30 80 10 C54 -8 26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C-20 -34 -62 -30 -80 10 C-54 -8 -26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C16.0 -56 49.6 -52 64.0 -12 C43.2 -30 20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C-16.0 -56 -49.6 -52 -64.0 -12 C-43.2 -30 -20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C12.0 -10 37.199999999999996 -6 48.0 34 C32.4 16 15.6 18 0 0 Z" fill="#2f7460"/><path d="M0 0 C-12.0 -10 -37.199999999999996 -6 -48.0 34 C-32.4 16 -15.6 18 0 0 Z" fill="#2f7460"/><circle cx="-4" cy="7" r="8" fill="#7a4b38"/><circle cx="10" cy="8" r="8" fill="#8e5a44"/></g><g id="tocar-gata" role="button" tabindex="0" aria-label="Acariciar a Nebula"><use id="gata-uso" href="#gata" transform="translate(96 136) scale(1.04)"/></g><ellipse cx="64" cy="392" rx="32" ry="9" fill="#a5673f"/><path d="M30 392 H98 L90 416 H38 Z" fill="#ee5f7e"/><circle cx="330" cy="402" r="26" fill="#fff"/><path d="M330 376 C312 392 312 412 330 428 C348 412 348 392 330 376 Z" fill="#ee5f7e"/><path d="M304 402 C314 392 320 384 322 377 A26 26 0 0 0 304 402 Z" fill="#3b5fb8"/><g id="juguetes"></g><g id="corazones"></g></svg><header><h1>Nebula</h1><p id="animo" role="status"></p></header></div>
+    <div class="cuadro"><svg viewBox="0 22 390 448" width="100%" role="group" aria-label="Nebula, una gata gris con collar de cascabel, sentada en su isla" style="display:block"><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9fb0"/><stop offset="1" stop-color="#ffe0cf"/></linearGradient><rect width="390" height="290" fill="url(#sk2)"/><circle cx="318" cy="150" r="42" fill="#fff3dc"/><g transform="translate(20 150) scale(0.85)" fill="#fff"><circle cx="20" cy="20" r="16"/><circle cx="44" cy="12" r="20"/><circle cx="70" cy="20" r="16"/><rect x="6" y="18" width="78" height="18" rx="9"/></g><path d="M-44 222 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 V312 H-44 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-44 222 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 V312 H-44 Z" fill="#6f97e6"/><path d="M-36 258 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 V478 H-36 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-36 258 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 V478 H-36 Z" fill="#3b5fb8"/><path d="M-20 480 C-10 340 90 318 195 318 C300 318 400 340 410 480 Z" fill="#f3cf9d"/><path d="M-20 480 C10 370 110 352 195 352 C290 352 380 370 410 480 Z" fill="#e6b57c"/><g transform="translate(366 214) scale(-.95 .95)"><path d="M-4 0 C10 50 0 90 -14 130 H12 C22 90 22 50 8 0 Z" fill="#9a6447"/><path d="M4 30 l12 4 M4 56 l14 3 M0 82 l15 3 M-6 106 l17 3" stroke="#7a4b38" stroke-width="4"/><path d="M0 0 C20 -34 62 -30 80 10 C54 -8 26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C-20 -34 -62 -30 -80 10 C-54 -8 -26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C16.0 -56 49.6 -52 64.0 -12 C43.2 -30 20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C-16.0 -56 -49.6 -52 -64.0 -12 C-43.2 -30 -20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C12.0 -10 37.199999999999996 -6 48.0 34 C32.4 16 15.6 18 0 0 Z" fill="#2f7460"/><path d="M0 0 C-12.0 -10 -37.199999999999996 -6 -48.0 34 C-32.4 16 -15.6 18 0 0 Z" fill="#2f7460"/><circle cx="-4" cy="7" r="8" fill="#7a4b38"/><circle cx="10" cy="8" r="8" fill="#8e5a44"/></g><g id="tocar-gata" role="button" tabindex="0" aria-label="Acariciar a Nebula"><g id="gata-uso" transform="translate(96 136) scale(1.04)"><path d="M146 226 C196 232 204 178 180 160" stroke="#9a9ea8" stroke-width="18" fill="none" stroke-linecap="round"/>
+<path d="M52 240 C40 190 60 136 100 136 C140 136 160 190 148 240 Z" fill="#9a9ea8"/><path d="M140 178 C152 200 152 224 148 240 H120 C122 214 126 192 140 178 Z" fill="#7d818c" opacity=".45"/>
+<path d="M100 196 V238" stroke="#7d818c" stroke-width="4"/><ellipse cx="80" cy="240" rx="23" ry="12" fill="#9a9ea8"/><ellipse cx="120" cy="240" rx="23" ry="12" fill="#9a9ea8"/><path d="M74 236 V244 M84 236 V244 M116 236 V244 M126 236 V244" stroke="#7d818c" stroke-width="3" stroke-linecap="round"/>
+<path d="M62 142 Q100 164 138 142" stroke="#ee6f8c" stroke-width="11" fill="none" stroke-linecap="round"/><g transform="translate(100 167) scale(0.95)"><circle r="6" cy="-19" fill="none" stroke="#d99a2b" stroke-width="4"/><circle r="17" fill="#ffd166"/><path d="M-17 1 H17" stroke="#d99a2b" stroke-width="3.5"/><circle cy="7" r="3.6" fill="#26305e"/><path d="M0 9 V16" stroke="#26305e" stroke-width="3"/><ellipse cx="-6" cy="-8" rx="4" ry="3" fill="#fff" opacity=".75"/></g><g id="cabeza"><path d="M40 74 L42 22 Q43 14 51 19 L86 44 Z" fill="#9a9ea8"/><path d="M160 74 L158 22 Q157 14 149 19 L114 44 Z" fill="#9a9ea8"/><path d="M50 58 L51 34 L70 47 Z" fill="#7d818c"/><path d="M150 58 L149 34 L130 47 Z" fill="#7d818c"/>
+<ellipse cx="100" cy="90" rx="66" ry="54" fill="#9a9ea8"/><g class="ojos" id="ojos"><ellipse cx="76" cy="88" rx="8.5" ry="10.5" fill="#23283a"/><ellipse cx="124" cy="88" rx="8.5" ry="10.5" fill="#23283a"/><circle cx="79" cy="84" r="3.2" fill="#fff"/><circle cx="127" cy="84" r="3.2" fill="#fff"/></g><path class="ojos-feliz" d="M67 93 Q76 80 85 93 M115 93 Q124 80 133 93" stroke="#23283a" stroke-width="5" fill="none" stroke-linecap="round"/><path class="ojos-duerme" d="M68 90 Q77 98 86 90 M114 90 Q123 98 132 90" stroke="#23283a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M94 101 H106 L100 108 Z" fill="#e58a9c"/><g class="boca"><path d="M100 108 Q99 118 88 116 M100 108 Q101 118 112 116" stroke="#23283a" stroke-width="4" fill="none" stroke-linecap="round"/></g><g class="boca-abierta"><ellipse cx="100" cy="121" rx="17" ry="14" fill="#5b2530"/><ellipse cx="100" cy="129" rx="10" ry="6" fill="#ee7f97"/></g><path d="M22 96 L46 100 M22 112 L46 109 M178 96 L154 100 M178 112 L154 109" stroke="#e8eaf0" stroke-width="3" stroke-linecap="round"/></g></g></g><ellipse cx="64" cy="392" rx="32" ry="9" fill="#a5673f"/><path d="M30 392 H98 L90 416 H38 Z" fill="#ee5f7e"/><g id="juguetes"></g><g id="migas"></g><ellipse id="sombra" cx="330" cy="427" rx="22" ry="5" fill="#0f1d4d" opacity=".25"/><g id="pelota" role="button" tabindex="0" aria-label="Pelota: tócala para lanzársela a Nebula" transform="translate(330 402)"><circle r="42" fill="transparent"/><g id="pelota-giro"><circle r="26" fill="#fff"/><path d="M0 -26 C-18 -10 -18 10 0 26 C18 10 18 -10 0 -26 Z" fill="#ee5f7e"/><path d="M-26 0 C-16 -10 -10 -18 -8 -25 A26 26 0 0 0 -26 0 Z M26 0 C16 10 10 18 8 25 A26 26 0 0 0 26 0 Z" fill="#3b5fb8"/></g></g><g id="corazones"></g></svg><header><h1>Nebula</h1><p id="animo" role="status"></p><p id="toques" hidden></p></header></div>
     <section class="papel">
-      <div class="barra-n"><i style="background:#ffd9e0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3.5 12 H20.5 L18.5 19 H5.5 Z"/><path d="M8 9 Q9 6 12 7 Q15 5.5 16 9"/></svg></i><div><div class="fila"><b>Comida</b><small id="q-comida"></small></div><div class="nivel" role="meter" aria-label="Comida" aria-valuemin="0" aria-valuemax="100" id="n-comida"><span></span></div></div></div><div class="barra-n"><i style="background:#cfe0ff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8"/><path d="M5.5 8 Q13 9 17 18 M9 4.8 Q17 7 19.8 13 M4 13 Q9 13.5 12 19.8"/></svg></i><div><div class="fila"><b>Juego</b><small id="q-juego"></small></div><div class="nivel" role="meter" aria-label="Juego" aria-valuemin="0" aria-valuemax="100" id="n-juego"><span></span></div></div></div>
-      <div class="dos-botones"><button id="dar-comida" style="background:var(--rosa)">Dar comida</button><button id="dar-juego" style="background:var(--marino);color:#fff">Jugar</button></div>
+      <div class="barras"><div class="barra-n"><i style="background:#ffd9e0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3.5 12 H20.5 L18.5 19 H5.5 Z"/><path d="M8 9 Q9 6 12 7 Q15 5.5 16 9"/></svg></i><div><div class="fila"><b>Comida</b><small id="q-comida"></small></div><div class="nivel" role="meter" aria-label="Comida" aria-valuemin="0" aria-valuemax="100" id="n-comida"><span></span></div></div></div><div class="barra-n"><i style="background:#cfe0ff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8"/><path d="M5.5 8 Q13 9 17 18 M9 4.8 Q17 7 19.8 13 M4 13 Q9 13.5 12 19.8"/></svg></i><div><div class="fila"><b>Juego</b><small id="q-juego"></small></div><div class="nivel" role="meter" aria-label="Juego" aria-valuemin="0" aria-valuemax="100" id="n-juego"><span></span></div></div></div></div>
+      <p class="nota" id="guia">Dale comida en la boca y lánzale la pelota</p>
+      <div class="plato" id="plato"><button type="button" class="comida" aria-label="Darle salmón a Nebula"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#c-salmon"/></svg></button><button type="button" class="comida" aria-label="Darle leche a Nebula"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#c-leche"/></svg></button><button type="button" class="comida" aria-label="Darle pollo a Nebula"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#c-pollo"/></svg></button><button type="button" class="comida" aria-label="Darle camarón a Nebula"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#c-camaron"/></svg></button><button type="button" class="comida" aria-label="Darle galleta a Nebula"><svg viewBox="0 0 60 60" aria-hidden="true"><use href="#c-galleta"/></svg></button></div>
       <button class="ir-tesoro" id="abrir-tesoro"><svg width="46" height="42" viewBox="0 0 100 90" aria-hidden="true"><use href="#cofre"/></svg><span>Tesoro escondido<small>Nebula enterró algo en la isla</small></span></button>
     </section>
   </main>
@@ -406,12 +412,12 @@ var CONFIG = {
 (function () {
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
-var K_SESION = 'di_sesion', K_CACHE = 'di_cache', K_PEND = 'di_pendientes', K_BOT = 'di_botellas_pend', K_BORR = 'di_borradores', K_QUIEN = 'di_quien', K_MUSICA = 'di_musica', K_COLA = 'di_cola', K_RESP = 'di_respuesta', K_TESORO = 'di_tesoro';
-var PERSONALES = [K_PEND, K_BOT, K_BORR, K_COLA, K_RESP, K_TESORO];
+var K_SESION = 'di_sesion', K_CACHE = 'di_cache', K_PEND = 'di_pendientes', K_BOT = 'di_botellas_pend', K_BORR = 'di_borradores', K_QUIEN = 'di_quien', K_MUSICA = 'di_musica', K_COLA = 'di_cola', K_RESP = 'di_respuesta', K_TESORO = 'di_tesoro', K_RECORD = 'di_record';
+var PERSONALES = [K_PEND, K_BOT, K_BORR, K_COLA, K_RESP, K_TESORO, K_RECORD];
 var BOLSA = 'recuerdos', CAMPOS_FOTO = 'id,autor,album_id,ruta,ruta_mini,descripcion,al_widget,bytes,created_at', LIMITE = 1e9;
 var sb = null, yo = null, saliendo = false;
 var datos = vacio();
-function vacio() { return { miembros: [], ajustes: null, albumes: [], fotos: [], botellas: [], pregunta: null, respuestas: [], comida: null, juego: null, tesoros: [] }; }
+function vacio() { return { miembros: [], ajustes: null, albumes: [], fotos: [], botellas: [], pregunta: null, respuestas: [], comidas: [], juegos: [], tesoros: [] }; }
 
 /* ===== Utilidades ===== */
 function leer(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -975,17 +981,17 @@ $('responder').addEventListener('click', function () { cerrar('d-carta'); cerrar
 
 /* ===== Pregunta del día ===== */
 function pedirDia() {
-  var ultimo = function (t) { return sb.from('cuidados').select('autor,created_at').eq('tipo', t).order('created_at', { ascending: false }).limit(1); };
+  var ultimo = function (t) { return sb.from('cuidados').select('id,autor,created_at').eq('tipo', t).order('created_at', { ascending: false }).limit(12); };
   return [sb.rpc('pregunta_de_hoy'), sb.from('respuestas').select('autor,texto').eq('fecha', hoy()), ultimo('comida'), ultimo('juego')];
 }
 function recibirDia(r) {
   datos.pregunta = r[0].data[0] || null; datos.respuestas = r[1].data;
-  datos.comida = r[2].data[0] || null; datos.juego = r[3].data[0] || null; sumarCola();
+  datos.comidas = r[2].data; datos.juegos = r[3].data; sumarCola();
 }
 // Lo que hice sin conexión también cuenta mientras espera para subir
 function sumarCola() {
   (leer(K_COLA) || []).forEach(function (x) {
-    if (x.tabla === 'cuidados') { var a = datos[x.fila.tipo]; if (!a || a.created_at < x.fila.created_at) datos[x.fila.tipo] = { autor: yo, created_at: x.fila.created_at }; }
+    if (x.tabla === 'cuidados') { var l = datos[x.fila.tipo + 's']; if (!l.some(function (c) { return c.id === x.id; })) l.unshift({ id: x.id, autor: yo, created_at: x.fila.created_at }); }
     else if (!datos.tesoros.some(function (t) { return t.id === x.id; })) datos.tesoros.push({ id: x.id, autor: yo, premio: x.fila.premio });
   });
 }
@@ -1035,35 +1041,161 @@ $('ver-anteriores').addEventListener('click', async function () {
 });
 
 /* ===== Nebula: tiene hambre o se aburre con las horas, pero nunca le pasa nada malo ===== */
-var DURA = { comida: 20, juego: 26 }, despierta = 0;
-function nivel(t) { var c = datos[t]; return c ? Math.max(6, Math.min(100, Math.round(100 - (Date.now() - Date.parse(c.created_at)) / 36e5 / DURA[t] * 100))) : 40; }
+var DURA = { comida: 20, juego: 26 }, SUMA = 25, despierta = 0, dicho = null;
+// Cada bocado o rato de pelota suma 25 y el nivel baja con las horas. Los widgets usan la misma cuenta.
+function nivel(t) {
+  var v = 40, antes = 0;
+  datos[t + 's'].map(function (c) { return Date.parse(c.created_at); }).sort(function (a, b) { return a - b; }).concat(0).forEach(function (h) {
+    var ahora = h || Date.now(); if (antes) v = Math.max(0, v - Math.max(0, ahora - antes) / 36e5 / DURA[t] * 100);
+    if (h) v = Math.min(100, v + SUMA); antes = ahora;
+  });
+  return Math.max(6, Math.round(v));
+}
+function clase(n, si) { $('gata-uso').classList.toggle(n, !!si); }
 function pintarNebula() {
   var c = nivel('comida'), j = nivel('juego'), h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: CONFIG.zona, hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
   var duerme = (h >= 23 || h < 7) && Date.now() > despierta;
   ['comida', 'juego'].forEach(function (t) {
-    var n = nivel(t), d = datos[t]; $('n-' + t).firstElementChild.style.width = n + '%'; $('n-' + t).setAttribute('aria-valuenow', n);
+    var n = nivel(t), d = datos[t + 's'].reduce(function (a, b) { return a && a.created_at > b.created_at ? a : b; }, null); $('n-' + t).firstElementChild.style.width = n + '%'; $('n-' + t).setAttribute('aria-valuenow', n);
     $('q-' + t).textContent = d ? nombre(d.autor) + ', ' + cuando(d.created_at) : 'Todavía nadie';
   });
-  $('animo').textContent = duerme ? 'Está durmiendo. Shh…' : c < 30 && j < 30 ? 'Está mimosa, quiere cariño' : c < 30 ? 'Le dio hambre' : j < 30 ? 'Quiere jugar contigo' : 'Está feliz y ronroneando';
-  $('gata-uso').setAttribute('href', duerme ? '#gata-duerme' : '#gata'); $('punto-nebula').hidden = c >= 30 && j >= 30;
+  if (dicho && dicho.hasta < Date.now()) dicho = null;
+  $('animo').textContent = dicho ? dicho.texto : duerme ? 'Está durmiendo. Shh…' : c < 30 && j < 30 ? 'Está mimosa, quiere cariño' : c < 30 ? 'Le dio hambre' : j < 30 ? 'Quiere jugar contigo' : 'Está feliz y ronroneando';
+  clase('duerme', duerme); $('punto-nebula').hidden = c >= 30 && j >= 30;
 }
-function carino(salta) {
-  despierta = Date.now() + 8000; pintarNebula(); $('corazones').replaceChildren();
+var relojNebula;
+function despertar(texto) {
+  despierta = Date.now() + 8000; if (texto) dicho = { texto: texto, hasta: Date.now() + 2200 }; pintarNebula();
+  clearTimeout(relojNebula); relojNebula = setTimeout(function () { if (yo) pintarNebula(); relojNebula = setTimeout(function () { if (yo) pintarNebula(); }, 6000); }, 2300);
+}
+function momento(n, ms) { clase(n, false); void $('gata-uso').getBoundingClientRect(); clase(n, true); setTimeout(function () { clase(n, false); }, ms); }
+function carino() {
+  despertar('Prrr, prrr…'); momento('feliz', 1500); $('corazones').replaceChildren();
   for (var i = 0; i < 5; i++) { var g = svg('g', { transform: 'translate(' + (118 + i * 36) + ' ' + (150 + (i % 2) * 26) + ')' }), p = svg('path', { d: 'M12 22 C-2 12 0 2 7 2 C10 2 12 5 12 7 C12 5 14 2 17 2 C24 2 26 12 12 22 Z', fill: '#ee5f7e' }); p.style.animationDelay = i * .12 + 's'; g.append(p); $('corazones').append(g); }
-  if (salta) { $('nebula').classList.add('salta'); setTimeout(function () { $('nebula').classList.remove('salta'); }, 1100); }
 }
 async function cuidar(t) {
-  carino(t === 'juego');
-  if (nivel(t) > 85) { aviso(t === 'comida' ? 'Nebula ya está llenita' : 'Nebula ya jugó, ahora quiere mimos'); return; }
   var r = await encolar('cuidados', { tipo: t, created_at: new Date().toISOString() });
   if (r === 'espera') aviso('Sin conexión. Se guardará solo cuando vuelva.', true);
   else if (r === 'error') aviso('No se pudo guardar. Se volverá a intentar.', true);
-  else aviso(t === 'comida' ? 'Nebula comió rico' : 'Nebula jugó contigo');
 }
-$('dar-comida').addEventListener('click', function () { cuidar('comida'); }); $('dar-juego').addEventListener('click', function () { cuidar('juego'); });
 $('tocar-gata').addEventListener('mousedown', function (e) { e.preventDefault(); }); // sin recuadro de foco al tocar
-$('tocar-gata').addEventListener('click', function () { carino(false); });
-$('tocar-gata').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); carino(false); } });
+$('tocar-gata').addEventListener('click', carino);
+$('tocar-gata').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); carino(); } });
+var escena = $('pelota').ownerSVGElement, BOCA = { x: 200, y: 258 };
+function enEscena(e) { return new DOMPoint(e.clientX, e.clientY).matrixTransform(escena.getScreenCTM().inverse()); }
+function mirar(p) {
+  var x = p ? Math.max(-1, Math.min(1, (p.x - 200) / 110)) : 0, y = p ? Math.max(-1, Math.min(1, (p.y - 228) / 110)) : 0;
+  $('ojos').style.transform = p ? 'translate(' + x * 5 + 'px,' + y * 4 + 'px)' : ''; $('cabeza').style.transform = p ? 'rotate(' + x * 5 + 'deg)' : '';
+}
+// En iPhone, que la pantalla no se deslice mientras se arrastra algo
+$('nebula').addEventListener('touchmove', function (e) { if ((mano || bocado) && e.cancelable) e.preventDefault(); }, { passive: false });
+
+/* ----- Comida: se arrastra hasta la boca (o se toca, y llega sola) ----- */
+var bocado = null;
+function lugarBoca() { var p = new DOMPoint(BOCA.x, BOCA.y).matrixTransform(escena.getScreenCTM()); return { clientX: p.x, clientY: p.y }; }
+function moverBocado(b, x, y, tam) { b.x = x; b.y = y; b.el.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + (tam === undefined ? 1 : tam) + ')'; }
+function lejosDeBoca(b) { var c = lugarBoca(); return Math.hypot(b.x - c.clientX, b.y - c.clientY) / escena.getScreenCTM().a; }
+function sacar(boton, x, y) {
+  var g = el('div'); g.id = 'bocado'; g.append(boton.firstElementChild.cloneNode(true)); $('nebula').append(g); boton.classList.add('fuera');
+  var b = { el: g, boton: boton, x0: x, y0: y }; moverBocado(b, x, y); despertar(); $('nebula').scrollTop = 0; return b;
+}
+function volar(b, x, y, tam, luego) { b.el.style.transition = 'transform .28s ease-in'; moverBocado(b, x, y, tam); setTimeout(luego, 290); }
+function guardarPlato(b) { b.el.remove(); b.boton.classList.remove('fuera'); if (bocado === b) bocado = null; mirar(); clase('abre', false); }
+function devolver(b) { var r = b.boton.getBoundingClientRect(); volar(b, r.left + r.width / 2, r.top + r.height / 2, .8, function () { guardarPlato(b); }); }
+function comer(b) {
+  if (nivel('comida') > 85) { clase('abre', false); momento('no', 800); despertar('Ya está llenita'); devolver(b); return; }
+  var c = lugarBoca(); clase('abre', true);
+  volar(b, c.clientX, c.clientY, .25, function () {
+    guardarPlato(b); momento('mastica', 1400); momento('feliz', 1400); despertar('¡Ñam, ñam!'); $('migas').replaceChildren();
+    for (var i = 0; i < 6; i++) { var m = svg('circle', { cx: 180 + i * 8, cy: 268, r: 3, fill: '#dfa566' }); m.style.setProperty('--x', (i - 2.5) * 9 + 'px'); m.style.animationDelay = i * .12 + 's'; $('migas').append(m); }
+    cuidar('comida');
+  });
+}
+document.querySelectorAll('.comida').forEach(function (boton) {
+  boton.addEventListener('pointerdown', function (e) {
+    if (bocado || e.button) return; e.preventDefault(); boton.setPointerCapture(e.pointerId);
+    bocado = sacar(boton, e.clientX, e.clientY); bocado.id = e.pointerId;
+  });
+  boton.addEventListener('pointermove', function (e) {
+    var b = bocado; if (!b || b.id !== e.pointerId || b.suelto) return;
+    moverBocado(b, e.clientX, e.clientY - 18); mirar(enEscena(e)); clase('abre', lejosDeBoca(b) < 130);
+  });
+  function soltar(e) {
+    var b = bocado; if (!b || b.id !== e.pointerId || b.suelto) return; b.suelto = true;
+    var toque = Math.hypot(e.clientX - b.x0, e.clientY - b.y0) < 10;
+    if (e.type === 'pointerup' && (toque || lejosDeBoca(b) < 85)) comer(b); else devolver(b);
+  }
+  boton.addEventListener('pointerup', soltar); boton.addEventListener('pointercancel', soltar);
+  boton.addEventListener('click', function (e) { if (e.detail || bocado) return; var r = boton.getBoundingClientRect(); bocado = sacar(boton, r.left + r.width / 2, r.top + r.height / 2); bocado.suelto = true; comer(bocado); }); // con teclado o VoiceOver
+});
+
+/* ----- Pelota: se toca o se lanza, y Nebula la cabecea ----- */
+var G = 1100, PISO = 402, bola = { x: 330, y: PISO, vx: 0, vy: 0, giro: 0 }, viva = false, toques = 0, cabezazos = 0, ultimoToque = 0, mano = null;
+function pintarBola() {
+  $('pelota').setAttribute('transform', 'translate(' + bola.x.toFixed(1) + ' ' + bola.y.toFixed(1) + ')'); $('pelota-giro').setAttribute('transform', 'rotate(' + bola.giro.toFixed(0) + ')');
+  var a = Math.max(0, 1 - (PISO - bola.y) / 380); $('sombra').setAttribute('cx', bola.x.toFixed(1)); $('sombra').setAttribute('rx', (8 + 14 * a).toFixed(1)); $('sombra').setAttribute('opacity', (.08 + .17 * a).toFixed(2));
+}
+function pintarToques() { $('toques').hidden = !toques; $('toques').textContent = 'Toques: ' + toques + ', récord ' + (leer(K_RECORD) || toques); }
+function cabecear() {
+  toques++; cabezazos++; if (toques > (leer(K_RECORD) || 0)) escribir(K_RECORD, toques); pintarToques();
+  momento('golpe', 260); momento('feliz', 450); despertar(toques % 5 ? '¡Buen toque!' : '¡' + toques + ' toques seguidos!');
+  if (cabezazos % 4 === 0 && nivel('juego') <= 85) cuidar('juego');
+}
+function pasoBola(d) {
+  var b = bola; b.vy += G * d; b.x += b.vx * d; b.y += b.vy * d; b.giro += b.vx * d * 2.2;
+  if (b.x < 28) { b.x = 28; b.vx = Math.abs(b.vx) * .75; } else if (b.x > 362) { b.x = 362; b.vx = -Math.abs(b.vx) * .75; }
+  if (b.y < 28) { b.y = 28; b.vy = Math.abs(b.vy) * .5; }
+  // Cabeza: un óvalo del tamaño de la cara más el radio de la pelota
+  var nx = (b.x - 200) / 92, ny = (b.y - 229) / 80, q = Math.hypot(nx, ny);
+  if (q < 1 && q > 0) {
+    var ux = nx / 92, uy = ny / 80, u = Math.hypot(ux, uy); ux /= u; uy /= u;
+    var hacia = b.vx * ux + b.vy * uy; b.x = 200 + nx / q * 92; b.y = 229 + ny / q * 80;
+    if (hacia < 0) {
+      if (performance.now() - ultimoToque > 180 && -hacia > 60) {
+        ultimoToque = performance.now(); b.vx = ux * 230 + (Math.random() - .5) * 260; b.vy = uy < .3 ? -(470 + Math.random() * 130) : 200; cabecear();
+      } else { b.vx -= 1.6 * hacia * ux; b.vy -= 1.6 * hacia * uy; }
+    }
+  }
+  if (b.y > PISO) {
+    b.y = PISO; if (toques) { toques = 0; dichoRecord(); }
+    b.vy = b.vy > 70 ? -b.vy * .62 : 0; b.vx *= .8; if (!b.vy && Math.abs(b.vx) < 12) { b.vx = 0; return false; }
+  }
+  return true;
+}
+function dichoRecord() { setTimeout(function () { if (!toques) $('toques').hidden = true; }, 1800); }
+function animarBola() {
+  if (viva) return; viva = true; var antes = performance.now();
+  requestAnimationFrame(function cuadro(t) {
+    if (vistaActual !== 'nebula' || !yo || document.hidden) { viva = false; mano = null; toques = 0; $('toques').hidden = true; bola.y = PISO; bola.vx = bola.vy = 0; pintarBola(); mirar(); return; }
+    var falta = Math.max(0, Math.min(.05, (t - antes) / 1000)), sigue = true; antes = t;
+    if (!mano) for (; falta > 0 && sigue; falta -= .008) sigue = pasoBola(Math.min(.008, falta));
+    pintarBola(); if (!bocado) mirar(bola);
+    if (sigue) requestAnimationFrame(cuadro); else { viva = false; if (!bocado) mirar(); }
+  });
+}
+// La manda en arco para que caiga justo sobre su cabeza
+function patear() {
+  var arriba = Math.max(34, Math.min(bola.y, 150) - 90), sube = Math.sqrt(2 * G * Math.max(1, bola.y - arriba)), t = sube / G + Math.sqrt(2 * (150 - arriba) / G);
+  bola.vy = -sube; bola.vx = (200 + (Math.random() - .5) * 40 - bola.x) / t; $('nebula').scrollTop = 0; despertar(); animarBola();
+}
+$('pelota').addEventListener('mousedown', function (e) { e.preventDefault(); });
+$('pelota').addEventListener('pointerdown', function (e) {
+  if (mano || e.button) return; e.preventDefault(); $('pelota').setPointerCapture(e.pointerId); var p = enEscena(e);
+  mano = { id: e.pointerId, dx: bola.x - p.x, dy: bola.y - p.y, x0: e.clientX, y0: e.clientY, ruta: [{ x: bola.x, y: bola.y, t: e.timeStamp }] }; despertar(); animarBola();
+});
+$('pelota').addEventListener('pointermove', function (e) {
+  if (!mano || mano.id !== e.pointerId) return; var p = enEscena(e);
+  bola.x = Math.max(28, Math.min(362, p.x + mano.dx)); bola.y = Math.max(28, Math.min(PISO, p.y + mano.dy));
+  mano.ruta = mano.ruta.filter(function (q) { return e.timeStamp - q.t < 90; }).concat({ x: bola.x, y: bola.y, t: e.timeStamp });
+});
+function soltarBola(e) {
+  if (!mano || mano.id !== e.pointerId) return; var m = mano, r = m.ruta.filter(function (q) { return e.timeStamp - q.t < 90; }); mano = null;
+  if (Math.hypot(e.clientX - m.x0, e.clientY - m.y0) < 10) { if (e.type === 'pointerup') patear(); return; }
+  var a = r[0], z = r[r.length - 1], d = a && (z.t - a.t) / 1000, tope = function (v) { return Math.max(-1100, Math.min(1100, v)); };
+  bola.vx = d > 0 ? tope((z.x - a.x) / d) : 0; bola.vy = d > 0 ? tope((z.y - a.y) / d) : 0; animarBola();
+}
+$('pelota').addEventListener('pointerup', soltarBola); $('pelota').addEventListener('pointercancel', soltarBola);
+$('pelota').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); patear(); } });
 
 /* ===== Tesoro escondido: se juega solo, las veces que quieras ===== */
 var PREMIOS = { estrella: 'Una estrella de mar para tu isla', concha: 'Una concha para tu isla', gerbera: 'Una gerbera para tu isla', cangrejo: 'Un cangrejo para tu isla', lana: 'Una pelota de lana para Nebula', pescadito: 'Un pescadito para Nebula', raton: 'Un ratoncito de juguete para Nebula', cojin: 'Un cojín para Nebula' };
