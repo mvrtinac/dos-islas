@@ -153,6 +153,10 @@ nav button{position:relative}
 .hallazgo{display:flex;align-items:center;gap:14px;margin-top:8px;font-size:18px;line-height:1.2}
 .coleccion{display:flex;justify-content:space-between;margin-top:18px}.coleccion span{position:relative;width:36px;height:36px}.coleccion .falta svg{opacity:.2;filter:grayscale(1)}
 .coleccion b{position:absolute;right:-5px;bottom:-5px;min-width:19px;height:19px;border-radius:10px;background:var(--marino);color:#fff;font-size:13px;line-height:20px;text-align:center;padding:0 4px}
+.boton.claro{background:var(--claro);color:var(--marino);text-decoration:none;display:grid;place-items:center}
+.pasos{list-style:none;counter-reset:p;margin:14px 0 0;padding:0}.pasos li{counter-increment:p;position:relative;padding:0 0 20px 46px;line-height:1.35}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--marino);color:#fff;font-weight:700;display:grid;place-items:center}
+.pasos b{display:block;font-size:18px;line-height:32px}.pasos .boton{margin-top:10px}
 #visor{position:fixed;inset:0;width:100%;height:100dvh;background:#0a1536;color:#fff}
 #visor[open]{display:flex;flex-direction:column}
 #visor .arriba{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px}
@@ -289,6 +293,7 @@ nav button{position:relative}
     <p class="nota" id="espacio"></p>
     <p class="error" id="error-ajustes" role="alert" hidden></p>
     <button class="boton" id="guardar">Guardar</button>
+    <button class="boton claro" type="button" id="abrir-widgets">Poner widgets en este iPhone</button>
     <button class="boton plano" type="button" id="salir">Cerrar sesión</button>
   </form></dialog>
 
@@ -369,6 +374,20 @@ nav button{position:relative}
       <div class="coleccion" id="coleccion" role="img"></div>
     </section>
   </dialog>
+  <dialog class="hoja" id="d-widgets" aria-labelledby="t-widgets">
+    <div class="fila"><h2 id="t-widgets">Widgets</h2><button type="button" class="cierre" data-cerrar aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ol class="pasos">
+      <li><b>Instala Scriptable</b>Es gratis y es lo que dibuja los widgets.<a class="boton claro" href="https://apps.apple.com/app/scriptable/id1405459188" target="_blank" rel="noopener">Abrir en App Store</a></li>
+      <li><b>Pega el código</b>Cópialo aquí. En Scriptable toca +, pégalo, ponle de nombre Dos islas y toca Done.<button type="button" class="boton claro" id="copiar-codigo" disabled>Copiar código</button></li>
+      <li><b>Pon tu llave</b>Crea tu llave y cópiala. En Scriptable toca Dos islas: si pregunta, permite pegar.<button type="button" class="boton claro" id="copiar-llave">Crear mi llave</button></li>
+      <li><b>Agrega el widget</b>Mantén presionada la pantalla de inicio, toca Editar, Agregar widget y busca Scriptable. Después mantén presionado el widget, toca Editar widget y en Script elige Dos islas.</li>
+    </ol>
+    <p class="nota">En Parameter puedes escribir qué quieres ver: foto, dias, botella, nebula o km.</p>
+    <p class="nota">La llave deja leer solo lo que muestran los widgets. Si creas otra, la anterior deja de servir.</p>
+    <p class="error" id="error-widgets" role="alert" hidden></p>
+    <button type="button" class="boton plano" id="anular-llave">Anular mi llave</button>
+  </dialog>
+
   <div class="aviso" id="aviso" role="status" popover="manual"></div>
 </div>
 
@@ -1099,6 +1118,36 @@ $('abrir-tesoro').addEventListener('click', function () {
   pintarTesoro(); abrir('d-tesoro');
 });
 $('otra-vez').addEventListener('click', function () { partida = juegoNuevo(partida); escribir(K_TESORO, partida); pintarTesoro(); $('d-tesoro').scrollTop = 0; });
+
+/* ===== Widgets: se copian el código y una llave propia de este teléfono ===== */
+var codigoWidget = '', llaveNueva = '';
+function botonLlave() { $('copiar-llave').textContent = llaveNueva ? 'Copiar mi llave' : 'Crear mi llave'; }
+async function copiar(t, dicho) {
+  try { await navigator.clipboard.writeText(t); aviso(dicho); }
+  catch (e) { error('error-widgets', 'El iPhone no dejó copiar. Toca el botón otra vez.'); }
+}
+$('abrir-widgets').addEventListener('click', async function () {
+  cerrar('ajustes'); error('error-widgets'); llaveNueva = ''; botonLlave(); abrir('d-widgets');
+  if (codigoWidget) return;
+  try { // se baja antes, porque el iPhone solo deja copiar justo al tocar
+    var r = await fetch('./scriptable/dos-islas.js'); if (!r.ok) throw new Error(r.status);
+    codigoWidget = await r.text(); $('copiar-codigo').disabled = false;
+  } catch (e) { error('error-widgets', 'No se pudo bajar el código. Revisa tu conexión y abre esto de nuevo.'); }
+});
+$('copiar-codigo').addEventListener('click', function () { error('error-widgets'); copiar(codigoWidget, 'Código copiado'); });
+$('copiar-llave').addEventListener('click', async function () {
+  error('error-widgets'); if (llaveNueva) { copiar(llaveNueva, 'Llave copiada. Ahora abre Scriptable'); return; }
+  ocupado(this, 'Creando…'); var r = await sb.rpc('crear_llave_widget'); ocupado(this);
+  if (r.error) { error('error-widgets', explicar(fallo(r), 'Prueba de nuevo.')); return; }
+  llaveNueva = r.data; botonLlave();
+});
+$('d-widgets').addEventListener('close', function () { llaveNueva = ''; }); // no se guarda en ningún lado
+$('anular-llave').addEventListener('click', async function () {
+  if (!confirm('Los widgets de este iPhone dejarán de mostrar sus cosas. ¿Anular la llave?')) return;
+  error('error-widgets'); ocupado(this, 'Anulando…'); var r = await sb.rpc('anular_llave_widget'); ocupado(this);
+  if (r.error) { error('error-widgets', explicar(fallo(r), 'La llave sigue activa: prueba de nuevo.')); return; }
+  llaveNueva = ''; botonLlave(); aviso('Llave anulada');
+});
 
 /* ===== Música de fondo =====
    iOS solo deja sonar después de un toque. Con "ambient" respeta el botón de
