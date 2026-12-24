@@ -299,6 +299,9 @@ nav button{position:relative}
     <p class="nota" id="espacio"></p>
     <p class="error" id="error-ajustes" role="alert" hidden></p>
     <button class="boton" id="guardar">Guardar</button>
+    <button class="boton claro" type="button" id="activar-avisos">Activar avisos</button>
+    <p class="nota" id="nota-avisos"></p>
+    <button class="boton claro" type="button" id="abrir-copia">Guardar copia de las fotos</button>
     <button class="boton claro" type="button" id="abrir-widgets">Poner widgets en este iPhone</button>
     <button class="boton plano" type="button" id="salir">Cerrar sesión</button>
   </form></dialog>
@@ -380,6 +383,21 @@ nav button{position:relative}
       <div class="coleccion" id="coleccion" role="img"></div>
     </section>
   </dialog>
+  <dialog class="hoja" id="d-avisos" aria-labelledby="t-avisos">
+    <div class="fila"><h2 id="t-avisos">¿Te aviso?</h2><button type="button" class="cierre" data-cerrar aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p>Tu iPhone te avisará cuando llegue una foto, una botella o una respuesta. El aviso no muestra lo que dice.</p>
+    <button type="button" class="boton" id="avisos-si">Activar avisos</button>
+    <button type="button" class="boton plano" data-cerrar>Ahora no</button>
+  </dialog>
+
+  <dialog class="hoja" id="d-copia" aria-labelledby="t-copia">
+    <div class="fila"><h2 id="t-copia">Copia de las fotos</h2><button type="button" class="cierre" data-cerrar aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p id="copia-texto"></p>
+    <div id="partes"></div>
+    <p class="error" id="error-copia" role="alert" hidden></p>
+    <button type="button" class="boton" id="preparar-copia">Preparar copia</button>
+  </dialog>
+
   <dialog class="hoja" id="d-widgets" aria-labelledby="t-widgets">
     <div class="fila"><h2 id="t-widgets">Widgets</h2><button type="button" class="cierre" data-cerrar aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <ol class="pasos">
@@ -412,7 +430,7 @@ var CONFIG = {
 (function () {
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
-var K_SESION = 'di_sesion', K_CACHE = 'di_cache', K_PEND = 'di_pendientes', K_BOT = 'di_botellas_pend', K_BORR = 'di_borradores', K_QUIEN = 'di_quien', K_MUSICA = 'di_musica', K_COLA = 'di_cola', K_RESP = 'di_respuesta', K_TESORO = 'di_tesoro', K_RECORD = 'di_record';
+var K_SESION = 'di_sesion', K_CACHE = 'di_cache', K_PEND = 'di_pendientes', K_BOT = 'di_botellas_pend', K_BORR = 'di_borradores', K_QUIEN = 'di_quien', K_MUSICA = 'di_musica', K_COLA = 'di_cola', K_RESP = 'di_respuesta', K_TESORO = 'di_tesoro', K_RECORD = 'di_record', K_AVISOS = 'di_avisos', CACHE_FOTOS = 'di-fotos';
 var PERSONALES = [K_PEND, K_BOT, K_BORR, K_COLA, K_RESP, K_TESORO, K_RECORD];
 var BOLSA = 'recuerdos', CAMPOS_FOTO = 'id,autor,album_id,ruta,ruta_mini,descripcion,al_widget,bytes,created_at', LIMITE = 1e9;
 var sb = null, yo = null, saliendo = false;
@@ -458,8 +476,8 @@ document.querySelectorAll('dialog').forEach(function (d) {
   d.addEventListener('click', function (e) { if ((e.target === d && d.classList.contains('hoja')) || e.target.closest('[data-cerrar]')) d.close(); });
 });
 
-/* ===== Fotos privadas: enlaces que vencen a los 10 minutos ===== */
-var enlaces = {};
+/* ===== Fotos privadas: se bajan una vez con un enlace que vence, y quedan en este teléfono ===== */
+var enlaces = {}, imagenes = {}, porFirmar = null;
 async function firmar(rutas) {
   var ya = Date.now(), faltan = rutas.filter(function (r) { return r && !(enlaces[r] && enlaces[r].hasta > ya); });
   if (faltan.length && navigator.onLine) {
@@ -468,9 +486,48 @@ async function firmar(rutas) {
   }
   return rutas.map(function (r) { return enlaces[r] ? enlaces[r].url : ''; });
 }
+// Junta los pedidos del mismo momento en una sola consulta
+function firmarJunto(ruta) {
+  if (!porFirmar) porFirmar = { rutas: [], lista: Promise.resolve().then(function () { var p = porFirmar; porFirmar = null; return firmar(p.rutas); }) };
+  var i = porFirmar.rutas.push(ruta) - 1; return porFirmar.lista.then(function (us) { return us[i]; });
+}
+function cajon() { return 'caches' in window ? caches.open(CACHE_FOTOS).catch(function () { return null; }) : Promise.resolve(null); }
+function llaveFoto(ruta) { return './guardada/' + ruta; }
+async function bajar(ruta) { var u = await firmarJunto(ruta), r = u && await fetch(u); if (!r || !r.ok) throw new Error('imagen'); return r.blob(); }
+function imagen(ruta) {
+  if (!ruta) return Promise.resolve('');
+  if (!imagenes[ruta]) {
+    var de = yo;
+    imagenes[ruta] = (async function () {
+      var c = await cajon(), g = c && await c.match(llaveFoto(ruta)), b = g ? await g.blob() : await bajar(ruta);
+      if (yo !== de) return '';
+      if (c && !g) c.put(llaveFoto(ruta), new Response(b, { headers: { 'Content-Type': b.type } })).catch(function () { return null; }); // sin espacio: se verá con internet
+      return URL.createObjectURL(b);
+    })().catch(function () { delete imagenes[ruta]; return ''; });
+  }
+  return imagenes[ruta];
+}
+function olvidarImagen(ruta) { if (imagenes[ruta]) imagenes[ruta].then(function (u) { if (u) URL.revokeObjectURL(u); }); delete imagenes[ruta]; return cajon().then(function (c) { return c && c.delete(llaveFoto(ruta)); }); }
+function olvidarTodo() { Object.keys(imagenes).forEach(function (k) { imagenes[k].then(function (u) { if (u) URL.revokeObjectURL(u); }); }); imagenes = {}; enlaces = {}; return 'caches' in window ? caches.delete(CACHE_FOTOS).catch(function () { return false; }) : null; }
+// Deja listas las últimas para verlas sin conexión, y borra del teléfono las que ya no existen
+var ordenando = false;
+async function ordenarImagenes() {
+  if (ordenando || !yo || !navigator.onLine) return; ordenando = true;
+  try {
+    var c = await cajon(); if (!c) return; var vale = {}, de = yo;
+    datos.fotos.forEach(function (f) { vale[f.ruta] = vale[f.ruta_mini] = 1; }); datos.botellas.forEach(function (b) { if (b.dibujo_ruta) vale[b.dibujo_ruta] = 1; });
+    var ks = await c.keys(), sobran = ks.filter(function (k, i) { return !vale[k.url.split('/guardada/')[1]] || i < ks.length - 600; });
+    for (var k of sobran) await c.delete(k);
+    var tengo = {}; ks.forEach(function (k) { tengo[k.url.split('/guardada/')[1]] = 1; });
+    var faltan = datos.fotos.slice(0, 60).map(function (f) { return f.ruta_mini; }).concat(datos.botellas.slice(0, 20).map(function (b) { return b.dibujo_ruta; })).filter(function (x) { return x && !tengo[x]; });
+    for (var i = 0; i < faltan.length && yo === de; i += 6) await Promise.all(faltan.slice(i, i + 6).map(async function (x) {
+      try { var b = await bajar(x); if (yo === de) await c.put(llaveFoto(x), new Response(b, { headers: { 'Content-Type': b.type } })); } catch (e) { /* se intenta en la próxima sincronización */ }
+    }));
+  } catch (e) { /* guardar imágenes es una ayuda, nunca frena la app */ } finally { ordenando = false; }
+}
 async function ponerImagen(img, ruta) {
-  var u = (await firmar([ruta]))[0];
-  if (u) { if (img.tagName === 'image') img.setAttribute('href', u); else img.src = u; }
+  img.dataset.ruta = ruta || ''; var u = await imagen(ruta);
+  if (u && img.dataset.ruta === ruta) { if (img.tagName === 'image') img.setAttribute('href', u); else img.src = u; }
   return !!u;
 }
 
@@ -603,6 +660,7 @@ async function subirBotella(b) {
     var e = await subirArchivo(ruta, blob, 'image/png'); if (e) return e;
   }
   var r = await sb.from('botellas').insert({ id: b.id, texto: b.texto || null, dibujo_ruta: ruta });
+  if (!r.error) avisar('botella');
   return r.error && r.error.code !== '23505' ? fallo(r) : null;
 }
 // Una sola subida a la vez por cola, para que nada salga dos veces
@@ -639,7 +697,7 @@ async function sincronizar() {
   var r = [await subirPendiente(), await subirBotellas(), await subirFilas()];
   if (r.includes('error')) aviso('Algo no se pudo guardar. Sigue en este teléfono.', true);
   else if (r.includes('ok')) aviso('Lo que estaba pendiente ya se guardó');
-  await traer(); pintar();
+  await traer(); pintar(); ordenarImagenes();
 }
 
 /* ===== Sesión ===== */
@@ -653,9 +711,9 @@ $('ver').addEventListener('click', function () {
 });
 function errorEntrar(t) { error('error-entrar', t); }
 async function cerrarSesion(mensaje) {
-  saliendo = true;
+  saliendo = true; await quitarAvisos();
   await sb.auth.signOut({ scope: 'local' });
-  yo = null; datos = vacio(); enlaces = {}; vistaActual = 'mar';
+  yo = null; datos = vacio(); await olvidarTodo(); vistaActual = 'mar';
   PERSONALES.concat(K_CACHE).forEach(function (k) { escribir(k, null); });
   trazos = []; $('nota-texto').value = '';
   document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
@@ -665,7 +723,7 @@ function empezar(id) {
   yo = id;
   var c = leer(K_CACHE);
   // Si entra la otra persona en este teléfono, no hereda lo pendiente
-  if (c && c.de !== id) PERSONALES.forEach(function (k) { escribir(k, null); });
+  if (c && c.de !== id) { PERSONALES.forEach(function (k) { escribir(k, null); }); olvidarTodo(); }
   if (c && c.de === id && c.miembros) { delete c.de; datos = Object.assign(vacio(), c); }
   pintar();
 }
@@ -684,13 +742,13 @@ $('form-entrar').addEventListener('submit', async function (ev) {
     return;
   }
   $('clave').value = ''; escribir(K_QUIEN, elegido());
-  empezar(r.data.user.id); await sincronizar();
+  empezar(r.data.user.id); await sincronizar(); await ordenarAvisos();
 });
 
 /* ===== Ajustes ===== */
 $('abrir-ajustes').addEventListener('click', function () {
   if (!datos.ajustes) { aviso('Todavía no se cargan los datos. Revisa tu conexión.', true); return; }
-  error('error-ajustes'); $('fecha').value = datos.ajustes.fecha_encuentro || ''; $('kms').value = datos.ajustes.km;
+  pintarAvisos(); error('error-ajustes'); $('fecha').value = datos.ajustes.fecha_encuentro || ''; $('kms').value = datos.ajustes.km;
   $('l-apodos').textContent = '¿Cómo le dices a ' + miembro(true).nombre + '?';
   $('apodos').disabled = !miembro(true).id; $('apodos').placeholder = miembro(true).id ? '' : 'Cuando exista su cuenta';
   $('apodos').value = (miembro(true).apodos || []).join(', ');
@@ -783,7 +841,7 @@ $('form-foto').addEventListener('submit', async function (ev) {
   }
   mandandoFotos = false; b.disabled = false; b.textContent = texto;
   if (e) { b.textContent = 'Reintentar'; error('error-foto', explicar(e, 'Tu foto sigue aquí: prueba de nuevo.')); if (porSubir.length < total) traer(); return; }
-  cerrar('d-foto'); aviso(total > 1 ? 'Llegaron las ' + total + ' fotos' : comun.al_widget ? 'Tu foto ya va en el barco' : 'Foto guardada'); await traer();
+  avisar('foto'); cerrar('d-foto'); aviso(total > 1 ? 'Llegaron las ' + total + ' fotos' : comun.al_widget ? 'Tu foto ya va en el barco' : 'Foto guardada'); await traer();
 });
 
 /* ===== Islas (álbumes) ===== */
@@ -811,7 +869,7 @@ function pintarIslas() {
     var t = el('span', '', x.nombre); t.append(el('small', '', cuantas(x.fotos.length)));
     b.append(s, t); b.addEventListener('click', function () { albumActual = x.id; cuantasVer = 60; firmaAlbum = ''; ir('album'); }); $('mapa').append(b);
   });
-  firmar(pares.map(function (p) { return p[1]; })).then(function (us) { us.forEach(function (u, i) { if (u) pares[i][0].setAttribute('href', u); }); });
+  pares.forEach(function (p) { ponerImagen(p[0], p[1]); });
 }
 function pintarAlbum() {
   var sin = albumActual === 'sin', a = album(albumActual), fs = fotosDe(albumActual);
@@ -824,7 +882,7 @@ function pintarAlbum() {
     var b = el('button'), i = el('img'); i.alt = f.descripcion || 'Foto de ' + nombre(f.autor) + ', ' + cuando(f.created_at); i.loading = 'lazy';
     b.append(i); b.addEventListener('click', function () { verFoto(f.id, fotosDe(albumActual)); }); $('rejilla').append(b); return i;
   });
-  firmar(ver.map(function (f) { return f.ruta_mini; })).then(function (us) { us.forEach(function (u, i) { if (u) imgs[i].src = u; }); });
+  ver.forEach(function (f, i) { ponerImagen(imgs[i], f.ruta_mini); });
 }
 $('volver').addEventListener('click', function () { ir('islas'); });
 $('mas-fotos').addEventListener('click', function () { cuantasVer += 60; pintarAlbum(); });
@@ -861,10 +919,9 @@ function pintarVisor() {
   img.alt = f.descripcion || 'Foto de ' + nombre(f.autor); opcionesAlbum($('visor-album'), f.album_id);
   $('borrar-foto').hidden = f.autor !== yo; $('anterior').hidden = i <= 0; $('siguiente').hidden = i >= visor.ids.length - 1;
   img.removeAttribute('src');
-  firmar([f.ruta_mini, f.ruta]).then(function (u) {
+  Promise.all([ponerImagen(img, f.ruta_mini), imagen(f.ruta)]).then(function (u) {
     if (visor.id !== f.id) return;
-    if (!u[1]) { aviso('No se pudo cargar la foto. Revisa tu conexión.', true); return; }
-    img.src = u[0] || u[1]; var g = new Image(); g.onload = function () { if (visor.id === f.id) img.src = g.src; }; g.src = u[1];
+    if (u[1]) img.src = u[1]; else if (!u[0]) aviso('No se pudo cargar la foto. Revisa tu conexión.', true); // sin red queda la chica
   });
 }
 function mover(n) { var i = visor.ids.indexOf(visor.id) + n; if (visor.ids[i]) { visor.id = visor.ids[i]; pintarVisor(); } }
@@ -883,7 +940,7 @@ $('borrar-foto').addEventListener('click', async function () {
   if (!r.error) r = await sb.from('fotos').delete().eq('id', f.id).select('id');
   this.disabled = false;
   if (r.error) { aviso(explicar(fallo(r), 'Prueba borrarla de nuevo.'), true); return; }
-  datos.fotos = datos.fotos.filter(function (x) { return x.id !== f.id; }); guardarCopia();
+  datos.fotos = datos.fotos.filter(function (x) { return x.id !== f.id; }); guardarCopia(); olvidarImagen(f.ruta); olvidarImagen(f.ruta_mini);
   cerrar('visor'); pintar(); aviso('Foto borrada');
 });
 
@@ -1024,7 +1081,7 @@ $('form-respuesta').addEventListener('submit', async function (ev) {
   var r = await sb.from('respuestas').insert({ fecha: f, texto: t }); ocupado(b);
   if (r.error && r.error.code !== '23505') { error('error-respuesta', explicar(fallo(r), 'Tu respuesta sigue aquí: prueba de nuevo.')); return; }
   escribir(K_RESP, null); $('respuesta').value = '';
-  if (!r.error) { datos.respuestas.push({ autor: yo, texto: t }); datos.pregunta.respuestas_listas++; guardarCopia(); }
+  if (!r.error) { avisar('pregunta'); datos.respuestas.push({ autor: yo, texto: t }); datos.pregunta.respuestas_listas++; guardarCopia(); }
   pintar(); await traer();
 });
 $('ver-anteriores').addEventListener('click', async function () {
@@ -1281,6 +1338,124 @@ $('anular-llave').addEventListener('click', async function () {
   llaveNueva = ''; botonLlave(); aviso('Llave anulada');
 });
 
+/* ===== Avisos ===== */
+function hayAvisos() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+function irDesdeAviso(v) { if (yo && ['mar', 'pregunta'].includes(v)) { document.querySelectorAll('dialog[open]').forEach(function (d) { if (d.id === 'd-foto' && mandandoFotos) return; d.close(); }); ir(v); } }
+async function pedirAviso(que) {
+  var s = (await sb.auth.getSession()).data.session; if (!s) throw new Error('sesion');
+  var r = await fetch(CONFIG.url + '/functions/v1/avisar', { method: 'POST', headers: { Authorization: 'Bearer ' + s.access_token, apikey: CONFIG.clave, 'Content-Type': 'application/json' }, body: JSON.stringify({ que: que }) });
+  if (!r.ok) throw new Error('avisar ' + r.status); return r.json();
+}
+// Si el aviso falla, lo mandado ya está guardado y se ve igual al abrir la app
+function avisar(que) { pedirAviso(que).catch(function (e) { console.warn(e.message); }); }
+async function suscripcion() { var r = hayAvisos() && await navigator.serviceWorker.getRegistration(); return r ? r.pushManager.getSubscription() : null; }
+async function suscribir() {
+  var r = await navigator.serviceWorker.ready, clave = (await pedirAviso('clave')).clave, s = await r.pushManager.getSubscription();
+  var bytes = Uint8Array.from(atob(clave.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); });
+  var antes = s && s.options && s.options.applicationServerKey;
+  if (antes && new Uint8Array(antes).join() !== bytes.join()) { await s.unsubscribe(); s = null; }
+  if (!s) s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
+  var j = s.toJSON(), q = await sb.from('suscripciones_push').insert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth });
+  if (q.error && q.error.code !== '23505') throw fallo(q);
+}
+async function activarAvisos(boton) {
+  escribir(K_AVISOS, 'visto'); ocupado(boton, 'Activando…');
+  try { // el permiso va primero: iOS solo lo muestra justo al tocar
+    if (await Notification.requestPermission() === 'granted') { await suscribir(); cerrar('d-avisos'); aviso('Avisos activados'); }
+    else { cerrar('d-avisos'); aviso('Quedaron sin activar. Puedes cambiarlo en Ajustes.', true); }
+  } catch (e) { console.warn(e.message); aviso('No se pudieron activar. Revisa tu conexión y prueba de nuevo.', true); }
+  ocupado(boton); await pintarAvisos();
+}
+async function quitarAvisos() {
+  try {
+    var s = await suscripcion(); if (!s) return;
+    if (navigator.onLine) await sb.from('suscripciones_push').delete().eq('endpoint', s.endpoint); await s.unsubscribe();
+  } catch (e) { console.warn(e.message); } // el servidor lo olvida solo cuando el teléfono ya no responde
+}
+async function pintarAvisos() {
+  var b = $('activar-avisos'), n = $('nota-avisos'), s = await suscripcion().catch(function () { return null; }); b.hidden = false; b.dataset.hace = '';
+  if (!hayAvisos()) { b.hidden = true; n.textContent = 'Para recibir avisos, abre la app desde su ícono en la pantalla de inicio.'; }
+  else if (Notification.permission === 'denied') { b.hidden = true; n.textContent = 'Los avisos están bloqueados. Se cambian en Ajustes del iPhone, Notificaciones, Dos islas.'; }
+  else if (s && Notification.permission === 'granted') { b.textContent = 'Probar un aviso'; b.dataset.hace = 'probar'; n.textContent = 'Los avisos están activados en este iPhone.'; }
+  else { b.textContent = 'Activar avisos'; n.textContent = 'Te avisa cuando llega algo, sin mostrar lo que dice.'; }
+}
+$('activar-avisos').addEventListener('click', async function () {
+  if (this.dataset.hace !== 'probar') { await activarAvisos(this); return; }
+  ocupado(this, 'Mandando…');
+  try { await suscribir(); var r = await pedirAviso('prueba'); aviso(r.enviados ? 'Aviso mandado. Debería llegar en unos segundos.' : 'El aviso no pudo salir. Prueba de nuevo en un rato.', !r.enviados); }
+  catch (e) { aviso('No se pudo mandar. Revisa tu conexión y prueba de nuevo.', true); }
+  ocupado(this);
+});
+$('avisos-si').addEventListener('click', function () { activarAvisos(this); });
+$('d-avisos').addEventListener('close', function () { escribir(K_AVISOS, 'visto'); });
+// Ofrece los avisos una sola vez, y repone la suscripción si el iPhone la perdió
+async function ordenarAvisos() {
+  if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () { return null; });
+  if (!yo || !hayAvisos() || !navigator.onLine) return;
+  if (Notification.permission === 'granted' && leer(K_AVISOS)) { try { await suscribir(); } catch (e) { console.warn(e.message); } }
+  else if (Notification.permission === 'default' && !leer(K_AVISOS) && matchMedia('(display-mode: standalone)').matches && !document.querySelector('dialog[open]')) abrir('d-avisos');
+}
+
+/* ===== Copia de las fotos: archivos .zip hechos en el teléfono ===== */
+var TABLA_CRC = Array.from({ length: 256 }, function (_, n) { for (var k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+function crc32(b) { var c = 0xffffffff; for (var i = 0; i < b.length; i++) c = TABLA_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+// Zip sin comprimir: las fotos ya vienen comprimidas
+function hacerZip(archivos) {
+  var partes = [], indice = [], pos = 0, tamIndice = 0;
+  archivos.forEach(function (a) {
+    var n = new TextEncoder().encode(a.nombre), d = a.fecha, crc = crc32(a.bytes), hora = d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1, dia = Math.max(0, d.getFullYear() - 1980) << 9 | d.getMonth() + 1 << 5 | d.getDate();
+    function cabeza(central) {
+      var v = new DataView(new ArrayBuffer(central ? 46 : 30)), o = central ? 2 : 0; v.setUint32(0, central ? 0x02014b50 : 0x04034b50, true); if (central) v.setUint16(4, 20, true);
+      v.setUint16(4 + o, 20, true); v.setUint16(6 + o, 0x800, true); v.setUint16(10 + o, hora, true); v.setUint16(12 + o, dia, true); v.setUint32(14 + o, crc, true); v.setUint32(18 + o, a.bytes.length, true); v.setUint32(22 + o, a.bytes.length, true); v.setUint16(26 + o, n.length, true);
+      if (central) v.setUint32(42, pos, true); return v.buffer;
+    }
+    partes.push(cabeza(false), n, a.bytes); indice.push(cabeza(true), n); pos += 30 + n.length + a.bytes.length; tamIndice += 46 + n.length;
+  });
+  var f = new DataView(new ArrayBuffer(22)); f.setUint32(0, 0x06054b50, true); f.setUint16(8, archivos.length, true); f.setUint16(10, archivos.length, true); f.setUint32(12, tamIndice, true); f.setUint32(16, pos, true);
+  return new Blob(partes.concat(indice, f.buffer), { type: 'application/zip' });
+}
+var preparando = false, PARTE = 6e7;
+function partesCopia() {
+  var l = [], suma = Infinity;
+  datos.fotos.slice().reverse().forEach(function (f) { if (suma + f.bytes > PARTE) { l.push([]); suma = 0; } l[l.length - 1].push(f); suma += f.bytes; }); return l;
+}
+$('abrir-copia').addEventListener('click', function () {
+  cerrar('ajustes'); abrir('d-copia'); if (preparando) return;
+  var n = datos.fotos.length, p = partesCopia().length; error('error-copia'); $('partes').replaceChildren(); $('preparar-copia').hidden = !n;
+  $('copia-texto').textContent = !n ? 'Todavía no hay fotos para guardar.' : 'Vas a guardar ' + (n === 1 ? '1 foto' : n + ' fotos') + ', ordenadas por isla, ' + (p === 1 ? 'en un archivo .zip.' : 'en ' + p + ' archivos .zip.') + ' Hazlo con wifi y deja la app abierta.';
+});
+$('preparar-copia').addEventListener('click', async function () {
+  if (preparando) return; if (!navigator.onLine) { error('error-copia', 'Necesitas conexión para bajar las fotos.'); return; }
+  preparando = true; error('error-copia'); $('partes').replaceChildren(); var b = this, de = yo, lista = partesCopia(), van = 0, total = datos.fotos.length, perdidas = 0; ocupado(b, 'Preparando…');
+  var limpio = function (t) { return t.replace(/[\\/:*?"<>|\x00-\x1f]/g, ' ').replace(/^[. ]+|[. ]+$/g, '').slice(0, 60) || 'Isla'; };
+  for (var i = 0; i < lista.length && yo === de; i++) {
+    var arch = [], nota = '';
+    for (var f of lista[i]) {
+      if (yo !== de) break; van++; b.textContent = 'Bajando ' + van + ' de ' + total + '…';
+      try {
+        var fecha = new Date(f.created_at), isla = f.album_id && album(f.album_id), n = limpio(isla ? isla.nombre : 'Sin isla') + '/' + new Intl.DateTimeFormat('en-CA', { timeZone: CONFIG.zona }).format(fecha) + ' foto ' + String(van).padStart(4, '0') + '.jpg';
+        arch.push({ nombre: n, fecha: fecha, bytes: new Uint8Array(await (await bajar(f.ruta)).arrayBuffer()) });
+        nota += n + '\n  ' + (miembro().id === f.autor ? miembro().nombre : miembro(true).nombre) + (f.descripcion ? ': ' + f.descripcion : '') + '\n';
+      } catch (e) { perdidas++; }
+    }
+    if (yo !== de || !arch.length) continue;
+    arch.push({ nombre: 'mensajes ' + (i + 1) + '.txt', fecha: new Date(), bytes: new TextEncoder().encode(nota) });
+    botonParte(new File([hacerZip(arch)], 'dos-islas-' + hoy() + (lista.length > 1 ? '-' + (i + 1) : '') + '.zip', { type: 'application/zip' }), lista.length > 1 ? 'Guardar parte ' + (i + 1) + ' de ' + lista.length : 'Guardar archivo');
+  }
+  preparando = false; ocupado(b); if (yo !== de) { $('partes').replaceChildren(); return; }
+  if (perdidas) error('error-copia', (perdidas === 1 ? 'Falta 1 foto que no se pudo bajar.' : 'Faltan ' + perdidas + ' fotos que no se pudieron bajar.') + ' Prepara la copia de nuevo antes de borrar nada.');
+  if ($('partes').children.length) b.textContent = 'Preparar de nuevo';
+});
+function botonParte(archivo, texto) {
+  var b = el('button', 'boton claro', texto); b.type = 'button'; $('partes').append(b);
+  b.addEventListener('click', async function () {
+    if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+      try { await navigator.share({ files: [archivo] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    var a = el('a'), u = URL.createObjectURL(archivo); a.href = u; a.download = archivo.name; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+  });
+}
+
 /* ===== Música de fondo =====
    iOS solo deja sonar después de un toque. Con "ambient" respeta el botón de
    silencio y no corta lo que ya estés escuchando. */
@@ -1329,7 +1504,9 @@ async function iniciar() {
     pintar(); sonar(); if (yo && !mandandoFotos) sincronizar();
   });
   setInterval(novedades, 60000);
-  if (yo) await sincronizar();
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', function (e) { irDesdeAviso(e.data && e.data.ir); });
+  irDesdeAviso(new URLSearchParams(location.search).get('ir')); if (location.search) history.replaceState(null, '', './');
+  if (yo) { await sincronizar(); await ordenarAvisos(); }
 }
 iniciar();
 })();

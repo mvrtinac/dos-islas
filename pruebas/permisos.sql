@@ -40,11 +40,13 @@ select t('B cuida a Nebula',$$select filas('insert into cuidados(tipo) values(''
 select t('B guarda tesoro',$$select filas('insert into tesoros(premio) values(''estrella'')')$$,'1');
 select t('B no ve push ajeno',$$select count(*) from suscripciones_push$$,'0');
 select t('Nadie se suma',$$select filas('insert into miembros(id,nombre,isla) values(auth.uid(),''x'',''derecha'')')$$,'ERROR');
+select t('Miembro no lee las llaves de avisos','select count(*) from public.vapid','ERROR');
 select t('Borrar álbum deja la foto',$$select filas('delete from albumes')$$,'1');
 select t('Foto sigue',$$select count(*) from fotos where album_id is null$$,'1');
 create or replace function pg_temp.todo(esp text) returns void language plpgsql as $$ declare x text; begin foreach x in array array['miembros','ajustes','albumes','fotos','botellas','preguntas','preguntas_dia','respuestas','cuidados','tesoros','suscripciones_push'] loop perform public.t(current_user||' lee '||x,'select count(*) from public.'||x,esp); end loop; end $$;
 select soy('c');
 select pg_temp.todo('0');
+select t('Intruso: llaves de avisos','select count(*) from public.vapid','ERROR');
 select t('Intruso: archivos',$$select count(*) from storage.objects$$,'0');
 select t('Intruso: pregunta',$$select count(*) from pregunta_de_hoy()$$,'ERROR');
 select t('Intruso: llave',$$select crear_llave_widget()$$,'ERROR');

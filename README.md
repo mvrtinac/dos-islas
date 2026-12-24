@@ -17,3 +17,10 @@ Al publicar cambios, sube el número de `VERSION` en `sw.js`.
 
 - `bash pruebas/base.sh`: tablas y permisos en un Postgres local.
 - `node pruebas/etapa1.js . /tmp`, `node pruebas/etapa2.js . /tmp`, `node pruebas/etapa3.js . /tmp` y `node pruebas/etapa4.js . /tmp`: la app en teléfonos simulados, con un servidor imitado (usa Playwright). Nunca tocan la base real.
+
+## Avisos
+
+1. Ejecutar `supabase/etapa5.sql` en el SQL Editor.
+2. Crear la Edge Function `avisar` con `supabase/functions/avisar/index.ts` y apagar "Verify JWT" (la función revisa la sesión por su cuenta).
+
+Las llaves de los avisos las crea la función sola y quedan en una tabla que solo lee el servidor.
