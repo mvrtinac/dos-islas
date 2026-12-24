@@ -1,15 +1,18 @@
 -- Dos islas · banco de preguntas del día. Pegar en el SQL Editor y ejecutar.
--- Se puede repetir sin duplicar, y se pueden agregar más líneas.
+-- Deja exactamente esta lista: agrega las que falten y quita las que ya no están.
+-- Se puede repetir. Una pregunta que ya tiene respuestas nunca se borra.
 -- La app no repite ninguna hasta haber usado todas.
-insert into public.preguntas (texto) values
+begin;
+create temp table lista (texto text primary key) on commit drop;
+insert into lista (texto) values
   ('¿Qué fue lo primero que pensaste cuando me viste?'),
   ('¿En qué momento supiste que esto iba en serio?'),
   ('¿Qué canción te hace pensar en mí?'),
   ('¿Cuál es tu recuerdo favorito de los dos?'),
-  ('¿Qué gesto mío te derrite?'),
+  ('¿Qué gesto mío te gusta?'),
   ('¿Qué es lo primero que quieres hacer cuando nos veamos?'),
   ('¿Qué olor te recuerda a mí?'),
-  ('¿Cuál ha sido nuestro mejor abrazo?'),
+  ('¿Cuál ha sido nuestro mejor momento?'),
   ('¿Qué palabra nos describe mejor?'),
   ('¿Qué aprendiste de mí sin que yo te lo enseñara?'),
   ('¿Qué foto nuestra enmarcarías?'),
@@ -20,9 +23,9 @@ insert into public.preguntas (texto) values
   ('¿Qué me contarías si estuviera al lado tuyo ahora?'),
   ('¿Qué comida quieres que cocinemos juntos?'),
   ('¿Qué película verías conmigo esta noche?'),
-  ('¿Cómo sería nuestro domingo perfecto?'),
+  ('¿Cómo sería nuestro cumplemes perfecto?'),
   ('¿A qué lugar del mundo me llevarías primero?'),
-  ('¿Playa, bosque o ciudad para nuestro próximo viaje?'),
+  ('¿Playa, campo o ciudad para nuestro próximo viaje?'),
   ('¿Qué lugar de tu infancia te gustaría mostrarme?'),
   ('¿Qué te hace sentir querido o querida por mí?'),
   ('¿Qué puedo hacer para que un día malo sea menos malo?'),
@@ -36,26 +39,22 @@ insert into public.preguntas (texto) values
   ('¿Qué sueño tienes que todavía no me has contado?'),
   ('¿Cómo te imaginas nuestra casa?'),
   ('¿Qué no puede faltar en nuestra casa?'),
-  ('¿Cuántas mascotas tendríamos y cómo se llamarían?'),
   ('¿Qué estaría haciendo Nebula ahora mismo si fuera de verdad?'),
   ('Si fuéramos dos animales, ¿cuáles seríamos?'),
   ('Si nuestra historia fuera una película, ¿cómo se llamaría?'),
-  ('¿Quién nos interpretaría en una película?'),
   ('¿Qué superpoder usarías para acortar la distancia?'),
   ('Si pudieras teletransportarte aquí por una hora, ¿qué haríamos?'),
   ('¿Qué momento nuestro repetirías igualito?'),
   ('¿Qué momento nuestro te gustaría volver a vivir sin nervios?'),
-  ('¿Qué te puso nervios en nuestra primera cita?'),
   ('¿Qué ropa mía te gusta más?'),
   ('¿Qué apodo mío te gusta más?'),
   ('¿Qué cosa rara haces que solo yo sé?'),
-  ('¿Qué manía mía te da ternura?'),
+  ('¿Qué cosa que hago te da ternura?'),
   ('¿Qué comida te haría feliz en este momento?'),
   ('¿Dulce o salado, y cuál exactamente?'),
   ('¿Qué postre soy yo?'),
   ('¿Qué canción pondrías para bailar en la cocina?'),
   ('¿Qué canción cantaríamos a gritos en un auto?'),
-  ('¿Qué serie te gustaría empezar conmigo?'),
   ('¿Qué libro o historia me contarías antes de dormir?'),
   ('¿Qué fue lo último que soñaste?'),
   ('¿Qué te quita el sueño?'),
@@ -71,7 +70,6 @@ insert into public.preguntas (texto) values
   ('¿Qué me regalarías si la plata no importara?'),
   ('¿Cuál es el mejor regalo que te han hecho?'),
   ('¿Qué detalle simple te haría sonreír mañana?'),
-  ('¿Qué flor te representa?'),
   ('¿Mar de noche o mar de día?'),
   ('¿Qué llevarías a nuestra isla desierta?'),
   ('¿Cómo se llamaría nuestra isla si fuera de verdad?'),
@@ -84,7 +82,6 @@ insert into public.preguntas (texto) values
   ('¿Qué deporte o juego probarías conmigo?'),
   ('¿En qué juego me ganarías siempre?'),
   ('¿Quién es más celoso o celosa de los dos? Con cariño.'),
-  ('¿Quién se demora más en estar listo?'),
   ('¿Quién pide perdón primero?'),
   ('¿Quién se quedaría dormido primero viendo una película?'),
   ('¿Qué fue lo más divertido que nos ha pasado?'),
@@ -107,7 +104,6 @@ insert into public.preguntas (texto) values
   ('¿Qué necesitas esta semana?'),
   ('¿Por qué das gracias hoy?'),
   ('¿Qué persona te alegró el día además de mí?'),
-  ('¿Qué te gustaría que hiciéramos en la próxima videollamada?'),
   ('¿Cuál es tu parte favorita de nuestras conversaciones?'),
   ('¿Qué silencio conmigo te gusta?'),
   ('¿Qué te gusta que te diga antes de dormir?'),
@@ -121,7 +117,20 @@ insert into public.preguntas (texto) values
   ('¿Qué es lo que más esperas de nuestro próximo encuentro?'),
   ('¿Cómo supiste que podías confiar en mí?'),
   ('¿Qué es para ti sentirse en casa?'),
-  ('¿Qué me dirías si hoy fuera nuestro primer día?')
+  ('¿Qué me dirías si hoy fuera nuestro primer día?');
+
+insert into public.preguntas (texto) select texto from lista
 on conflict (texto) do nothing;
+
+-- Días que quedaron con una pregunta quitada y que nadie alcanzó a contestar
+delete from public.preguntas_dia d using public.preguntas p
+where p.id = d.pregunta_id
+  and p.texto not in (select texto from lista)
+  and not exists (select 1 from public.respuestas r where r.fecha = d.fecha);
+
+delete from public.preguntas p
+where p.texto not in (select texto from lista)
+  and not exists (select 1 from public.preguntas_dia d where d.pregunta_id = p.id);
+commit;
 
 select count(*) as preguntas from public.preguntas;
