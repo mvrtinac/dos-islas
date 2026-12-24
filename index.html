@@ -120,6 +120,39 @@ textarea:focus,select:focus{outline:0;border-color:var(--azul);background:#f4f7f
 .rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:18px}
 .rejilla button{padding:0;aspect-ratio:1;background:#3b5fb8;overflow:hidden}
 .rejilla img{display:block;width:100%;height:100%;object-fit:cover}
+.escena-hoja{overflow:auto;-webkit-overflow-scrolling:touch;background:#fff}
+.cuadro{position:relative}.cuadro svg{height:auto}
+#pregunta h1{position:absolute;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 18px);color:#fff;text-align:center;font-size:25px;line-height:1.15;text-wrap:balance}
+#nebula header{position:absolute;left:20px;right:20px;top:calc(env(safe-area-inset-top) + 18px)}#nebula h1{font-size:38px}#nebula header p{margin:4px 0 0;font-size:18px;font-weight:700}
+.papel{position:relative;margin-top:-28px;background:#fff;border-radius:28px 28px 0 0;padding:20px 20px calc(var(--nav) + 18px)}
+.estado{margin:0;font-size:18px;font-weight:700;line-height:1.25}
+.globo{background:var(--claro);border-radius:22px 22px 22px 6px;padding:12px 16px;margin:12px 32px 0 0}
+#respuesta{height:96px}
+.globo.otro{background:#ffdbe2;border-radius:22px 22px 6px 22px;margin:12px 0 0 32px}
+.globo small{display:block;font-size:15px}.globo p{margin:2px 0 0;font-size:18px;font-weight:700;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere}
+#luz{opacity:0;transition:opacity 1.6s ease-out}.encendido #luz{opacity:.6}
+#lista-anteriores h3{margin:22px 0 0;font-size:18px;line-height:1.2}
+.barra-n{display:flex;align-items:center;gap:12px;margin-bottom:12px}.barra-n>i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center}.barra-n>div{flex:1}.barra-n small{font-size:15px}
+.nivel{height:12px;border-radius:6px;background:var(--claro);margin-top:5px;overflow:hidden}.nivel span{display:block;height:100%;border-radius:6px;background:var(--marino);transition:width .8s ease-out}
+.ir-tesoro{width:100%;min-height:62px;margin-top:14px;border-radius:18px;background:var(--crema);display:flex;align-items:center;gap:12px;padding:8px 14px;text-align:left;font-weight:700;line-height:1.2}.ir-tesoro small{display:block;font-size:15px;font-weight:600}
+#tocar-gata{cursor:pointer;outline-offset:-4px}
+#corazones path{animation:sube 1.5s ease-out forwards}
+@keyframes sube{0%{opacity:0;transform:translateY(16px)}25%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+.salta #gata-uso{animation:salto .5s ease-out 2}@keyframes salto{50%{translate:0 -16px}}
+@media (prefers-reduced-motion:reduce){#corazones path,.salta #gata-uso{animation:none}#corazones{display:none}}
+nav button{position:relative}
+.punto{position:absolute;top:4px;left:calc(50% + 9px);width:12px;height:12px;border-radius:50%;background:var(--rosa);border:2px solid #fff}
+#d-tesoro{position:fixed;inset:0;width:100%;max-width:480px;height:100dvh;margin:0 auto;background:var(--azul);overflow:auto}
+#d-tesoro .arriba{display:flex;justify-content:space-between;gap:12px;color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 0 20px}#d-tesoro .arriba p{margin:3px 0 0}#d-tesoro .cierre{color:var(--marino)}
+.arena{position:relative;aspect-ratio:390/424}.arena>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.celdas{position:absolute;left:11.5%;width:77%;top:17.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.celdas button{aspect-ratio:1;border-radius:14px;padding:0;background:#e2ae74;font-weight:700;font-size:15px;display:grid;place-items:center}
+.celdas .frio{background:var(--azul);color:#fff}.celdas .tibio{background:#ffd166}.celdas .quema{background:var(--rosa)}.celdas .cofre{background:#fff}.celdas button:focus-visible{outline-color:var(--marino);box-shadow:none}
+#d-tesoro .papel{margin-top:-8px;min-height:240px;padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
+#pista{margin:0;font-size:24px;line-height:1.1;font-weight:800}.palas{flex:none;background:var(--claro);border-radius:18px;padding:7px 14px;font-weight:700}
+.hallazgo{display:flex;align-items:center;gap:14px;margin-top:8px;font-size:18px;line-height:1.2}
+.coleccion{display:flex;justify-content:space-between;margin-top:18px}.coleccion span{position:relative;width:36px;height:36px}.coleccion .falta svg{opacity:.2;filter:grayscale(1)}
+.coleccion b{position:absolute;right:-5px;bottom:-5px;min-width:19px;height:19px;border-radius:10px;background:var(--marino);color:#fff;font-size:13px;line-height:20px;text-align:center;padding:0 4px}
 #visor{position:fixed;inset:0;width:100%;height:100dvh;background:#0a1536;color:#fff}
 #visor[open]{display:flex;flex-direction:column}
 #visor .arriba{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px}
@@ -134,11 +167,7 @@ textarea:focus,select:focus{outline:0;border-color:var(--azul);background:#f4f7f
 </style>
 </head>
 <body>
-<div id="app">
-  <main class="pantalla" id="mar">
-    <svg class="escena" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dos monitos, cada uno en su isla, y Nebula navegando en un barco entre ellos">
-      <defs>
-        <g id="botella"><g transform="rotate(-24 50 50)"><path d="M38 34 V20 H62 V34 C76 40 78 50 78 60 V88 Q78 96 70 96 H30 Q22 96 22 88 V60 C22 50 24 40 38 34 Z" fill="#dff3ff" opacity=".92"/><rect x="40" y="8" width="20" height="15" rx="4" fill="#c98f5e"/><rect x="34" y="46" width="32" height="42" rx="5" fill="#fff"/><path d="M50 78 C38 70 40 62 45 62 Q49 62 50 66 Q51 62 55 62 C60 62 62 70 50 78 Z" fill="#ee5f7e"/><path d="M29 60 V84" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g><g id="monito"><g transform="translate(0 0) scale(1)"><path d="M52 178 C50 140 74 128 100 128 C126 128 150 140 148 178 Z" fill="#7a4b38"/><ellipse cx="100" cy="168" rx="26" ry="26" fill="#f3c7a4"/>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="botella"><g transform="rotate(-24 50 50)"><path d="M38 34 V20 H62 V34 C76 40 78 50 78 60 V88 Q78 96 70 96 H30 Q22 96 22 88 V60 C22 50 24 40 38 34 Z" fill="#dff3ff" opacity=".92"/><rect x="40" y="8" width="20" height="15" rx="4" fill="#c98f5e"/><rect x="34" y="46" width="32" height="42" rx="5" fill="#fff"/><path d="M50 78 C38 70 40 62 45 62 Q49 62 50 66 Q51 62 55 62 C60 62 62 70 50 78 Z" fill="#ee5f7e"/><path d="M29 60 V84" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g><g id="monito"><g transform="translate(0 0) scale(1)"><path d="M52 178 C50 140 74 128 100 128 C126 128 150 140 148 178 Z" fill="#7a4b38"/><ellipse cx="100" cy="168" rx="26" ry="26" fill="#f3c7a4"/>
 <circle cx="34" cy="86" r="23" fill="#7a4b38"/><circle cx="34" cy="86" r="13" fill="#f3b999"/><circle cx="166" cy="86" r="23" fill="#7a4b38"/><circle cx="166" cy="86" r="13" fill="#f3b999"/>
 <path d="M90 26 C88 12 98 6 106 10 C100 14 102 20 108 26 Z" fill="#7a4b38"/>
 <ellipse cx="100" cy="84" rx="64" ry="62" fill="#8e5a44"/>
@@ -146,7 +175,22 @@ textarea:focus,select:focus{outline:0;border-color:var(--azul);background:#f4f7f
 <ellipse cx="80" cy="80" rx="7" ry="9" fill="#2b1a1a"/><ellipse cx="120" cy="80" rx="7" ry="9" fill="#2b1a1a"/><circle cx="83" cy="76" r="2.6" fill="#fff"/><circle cx="123" cy="76" r="2.6" fill="#fff"/>
 <ellipse cx="68" cy="100" rx="9" ry="6" fill="#f29a92"/><ellipse cx="132" cy="100" rx="9" ry="6" fill="#f29a92"/>
 <path d="M95 97 Q100 101 105 97" stroke="#7a4b38" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M82 110 Q100 128 118 110" stroke="#7a4b38" stroke-width="4.5" fill="none" stroke-linecap="round"/></g></g><g id="monita"><use href="#monito"/><g transform="translate(150 38)"><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(0)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(30)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(60)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(90)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(120)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(150)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(180)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(210)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(240)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(270)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(300)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(330)"/><circle r="9" fill="#5b3140"/><circle r="4.5" fill="#ffd166"/></g></g>
-      </defs>
+<g id="gata"><g transform="translate(0 0) scale(1)"><path d="M146 226 C196 232 204 178 180 160" stroke="#9a9ea8" stroke-width="18" fill="none" stroke-linecap="round"/>
+<path d="M52 240 C40 190 60 136 100 136 C140 136 160 190 148 240 Z" fill="#9a9ea8"/><path d="M140 178 C152 200 152 224 148 240 H120 C122 214 126 192 140 178 Z" fill="#7d818c" opacity=".45"/>
+<path d="M100 196 V238" stroke="#7d818c" stroke-width="4"/><ellipse cx="80" cy="240" rx="23" ry="12" fill="#9a9ea8"/><ellipse cx="120" cy="240" rx="23" ry="12" fill="#9a9ea8"/><path d="M74 236 V244 M84 236 V244 M116 236 V244 M126 236 V244" stroke="#7d818c" stroke-width="3" stroke-linecap="round"/>
+<path d="M62 142 Q100 164 138 142" stroke="#ee6f8c" stroke-width="11" fill="none" stroke-linecap="round"/><g transform="translate(100 167) scale(0.95)"><circle r="6" cy="-19" fill="none" stroke="#d99a2b" stroke-width="4"/><circle r="17" fill="#ffd166"/><path d="M-17 1 H17" stroke="#d99a2b" stroke-width="3.5"/><circle cy="7" r="3.6" fill="#26305e"/><path d="M0 9 V16" stroke="#26305e" stroke-width="3"/><ellipse cx="-6" cy="-8" rx="4" ry="3" fill="#fff" opacity=".75"/></g><path d="M40 74 L42 22 Q43 14 51 19 L86 44 Z" fill="#9a9ea8"/><path d="M160 74 L158 22 Q157 14 149 19 L114 44 Z" fill="#9a9ea8"/><path d="M50 58 L51 34 L70 47 Z" fill="#7d818c"/><path d="M150 58 L149 34 L130 47 Z" fill="#7d818c"/>
+<ellipse cx="100" cy="90" rx="66" ry="54" fill="#9a9ea8"/><ellipse cx="76" cy="88" rx="8.5" ry="10.5" fill="#23283a"/><ellipse cx="124" cy="88" rx="8.5" ry="10.5" fill="#23283a"/><circle cx="79" cy="84" r="3.2" fill="#fff"/><circle cx="127" cy="84" r="3.2" fill="#fff"/>
+<path d="M94 101 H106 L100 108 Z" fill="#e58a9c"/><path d="M100 108 Q99 118 88 116 M100 108 Q101 118 112 116" stroke="#23283a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M22 96 L46 100 M22 112 L46 109 M178 96 L154 100 M178 112 L154 109" stroke="#e8eaf0" stroke-width="3" stroke-linecap="round"/></g></g><g id="gata-duerme"><g transform="translate(0 0) scale(1)"><path d="M146 226 C196 232 204 178 180 160" stroke="#9a9ea8" stroke-width="18" fill="none" stroke-linecap="round"/>
+<path d="M52 240 C40 190 60 136 100 136 C140 136 160 190 148 240 Z" fill="#9a9ea8"/><path d="M140 178 C152 200 152 224 148 240 H120 C122 214 126 192 140 178 Z" fill="#7d818c" opacity=".45"/>
+<path d="M100 196 V238" stroke="#7d818c" stroke-width="4"/><ellipse cx="80" cy="240" rx="23" ry="12" fill="#9a9ea8"/><ellipse cx="120" cy="240" rx="23" ry="12" fill="#9a9ea8"/><path d="M74 236 V244 M84 236 V244 M116 236 V244 M126 236 V244" stroke="#7d818c" stroke-width="3" stroke-linecap="round"/>
+<path d="M62 142 Q100 164 138 142" stroke="#ee6f8c" stroke-width="11" fill="none" stroke-linecap="round"/><g transform="translate(100 167) scale(0.95)"><circle r="6" cy="-19" fill="none" stroke="#d99a2b" stroke-width="4"/><circle r="17" fill="#ffd166"/><path d="M-17 1 H17" stroke="#d99a2b" stroke-width="3.5"/><circle cy="7" r="3.6" fill="#26305e"/><path d="M0 9 V16" stroke="#26305e" stroke-width="3"/><ellipse cx="-6" cy="-8" rx="4" ry="3" fill="#fff" opacity=".75"/></g><path d="M40 74 L42 22 Q43 14 51 19 L86 44 Z" fill="#9a9ea8"/><path d="M160 74 L158 22 Q157 14 149 19 L114 44 Z" fill="#9a9ea8"/><path d="M50 58 L51 34 L70 47 Z" fill="#7d818c"/><path d="M150 58 L149 34 L130 47 Z" fill="#7d818c"/>
+<ellipse cx="100" cy="90" rx="66" ry="54" fill="#9a9ea8"/><path d="M68 90 Q77 98 86 90 M114 90 Q123 98 132 90" stroke="#23283a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M94 101 H106 L100 108 Z" fill="#e58a9c"/><path d="M100 108 Q99 118 88 116 M100 108 Q101 118 112 116" stroke="#23283a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M22 96 L46 100 M22 112 L46 109 M178 96 L154 100 M178 112 L154 109" stroke="#e8eaf0" stroke-width="3" stroke-linecap="round"/></g></g><g id="cofre"><g transform="scale(1)"><path d="M8 38 Q8 8 50 8 Q92 8 92 38 Z" fill="#9a5a3c"/><path d="M8 38 H92 V80 Q92 84 88 84 H12 Q8 84 8 80 Z" fill="#b8704b"/><path d="M8 38 H92 V46 H8 Z M22 38 H31 V84 H22 Z M69 38 H78 V84 H69 Z" fill="#ffd166"/><rect x="42" y="38" width="16" height="20" rx="4" fill="#ffd166"/><circle cx="50" cy="47" r="3.5" fill="#0f1d4d"/></g></g><g id="p-estrella"><path d="M30 4 Q34 20 38 21 Q52 20 57 24 Q48 33 43 37 Q45 50 45 56 Q34 51 30 46 Q24 51 15 56 Q15 50 17 37 Q10 32 3 24 Q8 20 22 21 Q26 18 30 4 Z" fill="#f2805a"/><g fill="#ffd9a8"><circle cx="30" cy="20" r="2.4"/><circle cx="30" cy="32" r="3"/><circle cx="42" cy="28" r="2.4"/><circle cx="18" cy="28" r="2.4"/><circle cx="37" cy="43" r="2.4"/><circle cx="23" cy="43" r="2.4"/></g></g><g id="p-concha"><path d="M30 54 L22 48 C4 40 2 24 10 15 C15 9 21 9 24 11 C27 7 33 7 36 11 C39 9 45 9 50 15 C58 24 56 40 38 48 Z" fill="#ffc7d1"/><path d="M30 48 V14 M27 48 L15 20 M33 48 L45 20" stroke="#ee7f97" stroke-width="3" stroke-linecap="round" fill="none"/></g><g id="p-gerbera"><path d="M30 30 V58" stroke="#3f8f74" stroke-width="4" stroke-linecap="round"/><g transform="translate(30 23) scale(.74)"><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(0)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(30)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(60)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(90)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(120)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(150)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(180)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(210)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(240)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(270)"/><ellipse cy="-17" rx="7" ry="14" fill="#ee5f7e" transform="rotate(300)"/><ellipse cy="-17" rx="7" ry="14" fill="#f58aa2" transform="rotate(330)"/><circle r="9" fill="#5b3140"/><circle r="4.5" fill="#ffd166"/></g></g><g id="p-cangrejo"><path d="M14 40 L6 48 M18 45 L12 54 M46 40 L54 48 M42 45 L48 54 M16 32 L9 22 M44 32 L51 22" stroke="#d3483f" stroke-width="4" stroke-linecap="round"/><circle cx="9" cy="17" r="7" fill="#e8584e"/><circle cx="51" cy="17" r="7" fill="#e8584e"/><path d="M9 17 L6 7 M9 17 L14 8 M51 17 L46 8 M51 17 L54 7" stroke="#fff1d6" stroke-width="2.4"/><ellipse cx="30" cy="38" rx="19" ry="14" fill="#e8584e"/><circle cx="24" cy="26" r="5" fill="#fff"/><circle cx="36" cy="26" r="5" fill="#fff"/><circle cx="25" cy="26" r="2.4" fill="#0f1d4d"/><circle cx="35" cy="26" r="2.4" fill="#0f1d4d"/><path d="M25 41 Q30 46 35 41" stroke="#7c211c" stroke-width="2.6" fill="none" stroke-linecap="round"/></g><g id="p-lana"><path d="M44 46 Q52 58 58 50" stroke="#ee5f7e" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="28" cy="32" r="22" fill="#ee5f7e"/><path d="M10 22 Q30 24 43 46 M18 13 Q38 20 48 38 M8 36 Q22 38 32 53 M34 11 Q22 26 12 46" stroke="#ffb3c1" stroke-width="3" fill="none" stroke-linecap="round"/></g><g id="p-pescadito"><path d="M44 30 L57 18 V44 Z" fill="#4f86d9"/><ellipse cx="27" cy="31" rx="23" ry="15" fill="#6fa3ee"/><path d="M22 20 Q30 31 22 43 M31 20 Q39 31 31 43" stroke="#4f86d9" stroke-width="3" fill="none"/><circle cx="13" cy="28" r="3.2" fill="#0f1d4d"/></g><g id="p-raton"><path d="M48 42 Q60 40 56 28" stroke="#c98f9a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M4 42 Q12 20 32 20 Q50 22 50 46 Q50 48 47 48 H9 Q4 47 4 42 Z" fill="#d9d3cd"/><circle cx="27" cy="20" r="8" fill="#d9d3cd"/><circle cx="27" cy="20" r="4.5" fill="#f3b3bf"/><circle cx="16" cy="35" r="2.6" fill="#0f1d4d"/><circle cx="5" cy="42" r="3" fill="#ee5f7e"/></g><g id="p-cojin"><path d="M6 20 Q30 12 54 20 Q50 34 54 48 Q30 56 6 48 Q10 34 6 20 Z" fill="#8a7bd8"/><path d="M30 43 C19 36 19 27 25 27 C28 27 30 30 30 32 C30 30 32 27 35 27 C41 27 41 36 30 43 Z" fill="#fff"/><g fill="#ffd166"><circle cx="6" cy="20" r="4"/><circle cx="54" cy="20" r="4"/><circle cx="6" cy="48" r="4"/><circle cx="54" cy="48" r="4"/></g></g></defs></svg>
+<div id="app">
+  <main class="pantalla" id="mar">
+    <svg class="escena" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dos monitos, cada uno en su isla, y Nebula navegando en un barco entre ellos">
       <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9fb0"/><stop offset="1" stop-color="#ffe0cf"/></linearGradient><rect width="390" height="270" fill="url(#sk)"/><circle cx="112" cy="226" r="54" fill="#fff3dc"/><g transform="translate(18 128) scale(0.8)" fill="#fff"><circle cx="20" cy="20" r="16"/><circle cx="44" cy="12" r="20"/><circle cx="70" cy="20" r="16"/><rect x="6" y="18" width="78" height="18" rx="9"/></g><g transform="translate(262 60) scale(0.6)" fill="#fff"><circle cx="20" cy="20" r="16"/><circle cx="44" cy="12" r="20"/><circle cx="70" cy="20" r="16"/><rect x="6" y="18" width="78" height="18" rx="9"/></g><g transform="translate(344 204) scale(0.54)"><path d="M0 -92 L-260 -128 V-50 Z" fill="#fff" opacity=".28"/><path d="M-20 -80 H20 L28 60 H-28 Z" fill="#fff"/><path d="M-22 -48 H22 L24 -14 H-24 Z M-26 20 H26 L28 52 H-28 Z" fill="#ee5f7e"/><rect x="-17" y="-108" width="34" height="30" fill="#ffe3a6"/><path d="M-24 -106 L0 -132 L24 -106 Z" fill="#1b2d6b"/><rect x="-26" y="-82" width="52" height="8" rx="4" fill="#1b2d6b"/></g><path d="M236 262 C250 220 300 214 330 222 C370 214 400 232 420 262 Z" fill="#7cc2a0"/>
       <use id="lejos" href="#monita" transform="translate(236 164) scale(.42)"/>
       <path d="M-44 246 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 V366 H-44 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-44 246 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 V366 H-44 Z" fill="#6f97e6"/><path d="M-32 290 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 V410 H-32 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-32 290 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 V410 H-32 Z" fill="#5179d2"/><path d="M-52 344 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 V484 H-52 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-52 344 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 q30.0 22 60 0 V484 H-52 Z" fill="#3b5fb8"/><path d="M-36 420 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 V560 H-36 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-36 420 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 q33.0 26 66 0 V560 H-36 Z" fill="#2b4a9c"/>
@@ -156,6 +200,7 @@ textarea:focus,select:focus{outline:0;border-color:var(--azul);background:#f4f7f
 <path d="M94 101 H106 L100 108 Z" fill="#e58a9c"/><path d="M100 108 Q99 118 88 116 M100 108 Q101 118 112 116" stroke="#23283a" stroke-width="4" fill="none" stroke-linecap="round"/>
 <path d="M22 96 L46 100 M22 112 L46 109 M178 96 L154 100 M178 112 L154 109" stroke="#e8eaf0" stroke-width="3" stroke-linecap="round"/></g><path d="M2 154 H246 C242 186 214 200 192 200 H56 C34 200 6 186 2 154 Z" fill="#c4573f"/><path d="M-2 150 H250 V166 H-2 Z" fill="#fff"/><circle cx="84" cy="180" r="6" fill="#fff"/><circle cx="124" cy="180" r="6" fill="#fff"/><circle cx="164" cy="180" r="6" fill="#fff"/></g></g>
       <path d="M-62 506 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 V676 H-62 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-62 506 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 q36.0 28 72 0 V676 H-62 Z" fill="#203a82"/><path d="M-40 580 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 V780 H-40 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-40 580 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 q40.0 30 80 0 V780 H-40 Z" fill="#172c69"/><path d="M-20 780 C20 660 120 640 220 668 C300 690 360 730 410 790 V844 H-20 Z" fill="#f3cf9d"/><path d="M-20 800 C40 690 140 676 230 700 C300 720 350 750 410 800 V844 H-20 Z" fill="#e6b57c"/><g transform="translate(48 574) scale(0.92)"><path d="M-4 0 C10 50 0 90 -14 130 H12 C22 90 22 50 8 0 Z" fill="#9a6447"/><path d="M4 30 l12 4 M4 56 l14 3 M0 82 l15 3 M-6 106 l17 3" stroke="#7a4b38" stroke-width="4"/><path d="M0 0 C20 -34 62 -30 80 10 C54 -8 26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C-20 -34 -62 -30 -80 10 C-54 -8 -26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C16.0 -56 49.6 -52 64.0 -12 C43.2 -30 20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C-16.0 -56 -49.6 -52 -64.0 -12 C-43.2 -30 -20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C12.0 -10 37.199999999999996 -6 48.0 34 C32.4 16 15.6 18 0 0 Z" fill="#2f7460"/><path d="M0 0 C-12.0 -10 -37.199999999999996 -6 -48.0 34 C-32.4 16 -15.6 18 0 0 Z" fill="#2f7460"/><circle cx="-4" cy="7" r="8" fill="#7a4b38"/><circle cx="10" cy="8" r="8" fill="#8e5a44"/></g>
+      <g id="hallazgos"></g>
       <use id="cerca" href="#monito" transform="translate(80 558) scale(.72)"/>
     </svg>
     <div id="mar-textos" hidden>
@@ -185,9 +230,34 @@ textarea:focus,select:focus{outline:0;border-color:var(--azul);background:#f4f7f
     <button class="punteado" id="mas-fotos" hidden>Ver más fotos</button>
   </main>
 
+  <main class="pantalla escena-hoja" id="pregunta" hidden>
+    <div class="cuadro"><svg viewBox="0 45 390 365" width="100%" role="img" aria-label="Las dos islas de noche, con el faro en medio" style="display:block"><linearGradient id="nt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2f78"/><stop offset="1" stop-color="#e58aa6"/></linearGradient><rect width="390" height="380" fill="url(#nt)"/><circle cx="24" cy="36" r="2" fill="#fff"/><circle cx="120" cy="24" r="2" fill="#fff"/><circle cx="232" cy="30" r="2" fill="#fff"/><circle cx="20" cy="190" r="2" fill="#fff"/><circle cx="378" cy="170" r="2" fill="#fff"/><circle cx="186" cy="196" r="2" fill="#fff"/><circle cx="90" cy="214" r="2" fill="#fff"/><path id="luz" d="M326 216 L-20 262 V330 Z" fill="#fff3c4"/><g transform="translate(330 298) scale(0.76)"><path d="M0 -92 L-260 -128 V-50 Z" fill="none"/><path d="M-20 -80 H20 L28 60 H-28 Z" fill="#fff"/><path d="M-22 -48 H22 L24 -14 H-24 Z M-26 20 H26 L28 52 H-28 Z" fill="#ee5f7e"/><rect x="-17" y="-108" width="34" height="30" fill="#ffe3a6"/><path d="M-24 -106 L0 -132 L24 -106 Z" fill="#1b2d6b"/><rect x="-26" y="-82" width="52" height="8" rx="4" fill="#1b2d6b"/></g><path d="M230 366 C246 318 300 308 332 316 C370 308 400 330 420 366 Z" fill="#7cc2a0"/><use id="p-lejos" href="#monita" transform="translate(226 262) scale(.46)"/><path d="M-20 380 C10 330 90 316 130 330 C160 340 180 356 190 380 Z" fill="#f3cf9d"/><g transform="translate(16 268) scale(0.5)"><path d="M-4 0 C10 50 0 90 -14 130 H12 C22 90 22 50 8 0 Z" fill="#9a6447"/><path d="M4 30 l12 4 M4 56 l14 3 M0 82 l15 3 M-6 106 l17 3" stroke="#7a4b38" stroke-width="4"/><path d="M0 0 C20 -34 62 -30 80 10 C54 -8 26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C-20 -34 -62 -30 -80 10 C-54 -8 -26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C16.0 -56 49.6 -52 64.0 -12 C43.2 -30 20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C-16.0 -56 -49.6 -52 -64.0 -12 C-43.2 -30 -20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C12.0 -10 37.199999999999996 -6 48.0 34 C32.4 16 15.6 18 0 0 Z" fill="#2f7460"/><path d="M0 0 C-12.0 -10 -37.199999999999996 -6 -48.0 34 C-32.4 16 -15.6 18 0 0 Z" fill="#2f7460"/><circle cx="-4" cy="7" r="8" fill="#7a4b38"/><circle cx="10" cy="8" r="8" fill="#8e5a44"/></g><use id="p-cerca" href="#monito" transform="translate(38 254) scale(.5)"/><path d="M-52 346 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 V466 H-52 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-52 346 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 q26.0 18 52 0 V466 H-52 Z" fill="#3b5fb8"/><path d="M-40 384 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 V504 H-40 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-40 384 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 q30.0 20 60 0 V504 H-40 Z" fill="#2b4a9c"/></svg><h1 id="p-texto"></h1></div>
+    <section class="papel">
+      <p id="p-estado" class="estado"></p>
+      <form id="form-respuesta" hidden>
+        <label for="respuesta">Tu respuesta</label><textarea id="respuesta" maxlength="1000" required></textarea>
+        <p class="error" id="error-respuesta" role="alert" hidden></p>
+        <button class="boton" id="encender">Encender el faro</button>
+      </form>
+      <div id="p-globos"></div>
+      <button class="boton plano" id="ver-anteriores">Respuestas anteriores</button>
+    </section>
+  </main>
+
+  <main class="pantalla escena-hoja" id="nebula" hidden>
+    <div class="cuadro"><svg viewBox="0 0 390 470" width="100%" role="img" aria-label="Nebula, una gata gris con collar de cascabel, sentada en su isla" style="display:block"><linearGradient id="sk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9fb0"/><stop offset="1" stop-color="#ffe0cf"/></linearGradient><rect width="390" height="290" fill="url(#sk2)"/><circle cx="318" cy="150" r="42" fill="#fff3dc"/><g transform="translate(20 150) scale(0.85)" fill="#fff"><circle cx="20" cy="20" r="16"/><circle cx="44" cy="12" r="20"/><circle cx="70" cy="20" r="16"/><rect x="6" y="18" width="78" height="18" rx="9"/></g><path d="M-44 222 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 V312 H-44 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-44 222 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 q22.0 14 44 0 V312 H-44 Z" fill="#6f97e6"/><path d="M-36 258 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 V478 H-36 Z" fill="#0a1536" opacity=".22" transform="translate(0 -5)"/><path d="M-36 258 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 q28.0 18 56 0 V478 H-36 Z" fill="#3b5fb8"/><path d="M-20 480 C-10 340 90 318 195 318 C300 318 400 340 410 480 Z" fill="#f3cf9d"/><path d="M-20 480 C10 370 110 352 195 352 C290 352 380 370 410 480 Z" fill="#e6b57c"/><g transform="translate(366 214) scale(-.95 .95)"><path d="M-4 0 C10 50 0 90 -14 130 H12 C22 90 22 50 8 0 Z" fill="#9a6447"/><path d="M4 30 l12 4 M4 56 l14 3 M0 82 l15 3 M-6 106 l17 3" stroke="#7a4b38" stroke-width="4"/><path d="M0 0 C20 -34 62 -30 80 10 C54 -8 26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C-20 -34 -62 -30 -80 10 C-54 -8 -26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C16.0 -56 49.6 -52 64.0 -12 C43.2 -30 20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C-16.0 -56 -49.6 -52 -64.0 -12 C-43.2 -30 -20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C12.0 -10 37.199999999999996 -6 48.0 34 C32.4 16 15.6 18 0 0 Z" fill="#2f7460"/><path d="M0 0 C-12.0 -10 -37.199999999999996 -6 -48.0 34 C-32.4 16 -15.6 18 0 0 Z" fill="#2f7460"/><circle cx="-4" cy="7" r="8" fill="#7a4b38"/><circle cx="10" cy="8" r="8" fill="#8e5a44"/></g><g id="tocar-gata" role="button" tabindex="0" aria-label="Acariciar a Nebula"><use id="gata-uso" href="#gata" transform="translate(96 136) scale(1.04)"/></g><ellipse cx="64" cy="392" rx="32" ry="9" fill="#a5673f"/><path d="M30 392 H98 L90 416 H38 Z" fill="#ee5f7e"/><circle cx="330" cy="402" r="26" fill="#fff"/><path d="M330 376 C312 392 312 412 330 428 C348 412 348 392 330 376 Z" fill="#ee5f7e"/><path d="M304 402 C314 392 320 384 322 377 A26 26 0 0 0 304 402 Z" fill="#3b5fb8"/><g id="juguetes"></g><g id="corazones"></g></svg><header><h1>Nebula</h1><p id="animo" role="status"></p></header></div>
+    <section class="papel">
+      <div class="barra-n"><i style="background:#ffd9e0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M3.5 12 H20.5 L18.5 19 H5.5 Z"/><path d="M8 9 Q9 6 12 7 Q15 5.5 16 9"/></svg></i><div><div class="fila"><b>Comida</b><small id="q-comida"></small></div><div class="nivel" role="meter" aria-label="Comida" aria-valuemin="0" aria-valuemax="100" id="n-comida"><span></span></div></div></div><div class="barra-n"><i style="background:#cfe0ff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="8"/><path d="M5.5 8 Q13 9 17 18 M9 4.8 Q17 7 19.8 13 M4 13 Q9 13.5 12 19.8"/></svg></i><div><div class="fila"><b>Juego</b><small id="q-juego"></small></div><div class="nivel" role="meter" aria-label="Juego" aria-valuemin="0" aria-valuemax="100" id="n-juego"><span></span></div></div></div>
+      <div class="dos-botones"><button id="dar-comida" style="background:var(--rosa)">Dar comida</button><button id="dar-juego" style="background:var(--marino);color:#fff">Jugar</button></div>
+      <button class="ir-tesoro" id="abrir-tesoro"><svg width="46" height="42" viewBox="0 0 100 90" aria-hidden="true"><use href="#cofre"/></svg><span>Tesoro escondido<small>Nebula enterró algo en la isla</small></span></button>
+    </section>
+  </main>
+
   <nav id="nav" aria-label="Secciones" hidden>
     <button data-ir="mar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-5.5h-5V20H4z"/></svg>Mar</button>
     <button data-ir="islas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M7 4h10M5 17l5-5 4 4 2-2 3 3"/></svg>Islas</button>
+    <button data-ir="pregunta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5 H20 V16 H12 L7 20 V16 H4 Z"/><path d="M10 9 Q12 7 13.5 9 Q14 10.5 12 11.5 V12.4"/></svg>Pregunta<i class="punto" id="punto-pregunta" hidden></i></button>
+    <button data-ir="nebula"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 11 V4 L9.5 7.5 Q12 7 14.5 7.5 L19 4 V11 Q19.5 19 12 19.5 Q4.5 19 5 11 Z"/><path d="M9.5 12 V13 M14.5 12 V13 M11 15.5 Q12 16.5 13 15.5"/></svg>Nebula<i class="punto" id="punto-nebula" hidden></i></button>
   </nav>
 
   <section class="pantalla" id="entrar" hidden aria-labelledby="t-entrar">
@@ -279,6 +349,26 @@ textarea:focus,select:focus{outline:0;border-color:var(--azul);background:#f4f7f
     <div class="abajo"><p id="visor-desc"></p><select id="visor-album" aria-label="Isla de esta foto"></select>
       <div class="fila"><span></span><button class="texto" id="borrar-foto">Borrar foto</button></div></div>
   </dialog>
+  <dialog class="hoja" id="d-anteriores" aria-labelledby="t-anteriores">
+    <div class="fila"><h2 id="t-anteriores">Respuestas anteriores</h2><button type="button" class="cierre" data-cerrar aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="nota" id="sin-anteriores" hidden>Aquí quedarán las preguntas que ya respondieron los dos.</p>
+    <div id="lista-anteriores"></div>
+  </dialog>
+
+  <dialog id="d-tesoro" aria-labelledby="t-tesoro">
+    <div class="arriba"><div><h2 id="t-tesoro">Tesoro escondido</h2><p>Nebula enterró algo, búscalo</p></div><button type="button" class="cierre" data-cerrar aria-label="Volver con Nebula"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="arena"><svg viewBox="0 112 390 424" aria-hidden="true"><path d="M22 250 C6 170 60 142 130 150 C200 134 300 134 346 168 C392 210 384 300 372 380 C380 470 330 520 250 512 C170 528 70 524 32 470 C4 410 24 330 22 250 Z" fill="#5179d2" transform="translate(-16 -28) scale(1.085)"/><path d="M22 250 C6 170 60 142 130 150 C200 134 300 134 346 168 C392 210 384 300 372 380 C380 470 330 520 250 512 C170 528 70 524 32 470 C4 410 24 330 22 250 Z" fill="#f3cf9d"/><g transform="translate(352 140) scale(0.5)"><path d="M-4 0 C10 50 0 90 -14 130 H12 C22 90 22 50 8 0 Z" fill="#9a6447"/><path d="M4 30 l12 4 M4 56 l14 3 M0 82 l15 3 M-6 106 l17 3" stroke="#7a4b38" stroke-width="4"/><path d="M0 0 C20 -34 62 -30 80 10 C54 -8 26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C-20 -34 -62 -30 -80 10 C-54 -8 -26 -6 0 0 Z" fill="#3f8f74"/><path d="M0 0 C16.0 -56 49.6 -52 64.0 -12 C43.2 -30 20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C-16.0 -56 -49.6 -52 -64.0 -12 C-43.2 -30 -20.8 -28 0 0 Z" fill="#5bb08f"/><path d="M0 0 C12.0 -10 37.199999999999996 -6 48.0 34 C32.4 16 15.6 18 0 0 Z" fill="#2f7460"/><path d="M0 0 C-12.0 -10 -37.199999999999996 -6 -48.0 34 C-32.4 16 -15.6 18 0 0 Z" fill="#2f7460"/><circle cx="-4" cy="7" r="8" fill="#7a4b38"/><circle cx="10" cy="8" r="8" fill="#8e5a44"/></g><g transform="translate(238 108) scale(0.4)"><path d="M48 178 C48 146 72 134 100 134 C128 134 152 146 152 178 Z" fill="#9a9ea8"/><path d="M66 138 Q100 156 134 138" stroke="#ee6f8c" stroke-width="9" fill="none" stroke-linecap="round"/><g transform="translate(100 158) scale(0.75)"><circle r="6" cy="-19" fill="none" stroke="#d99a2b" stroke-width="4"/><circle r="17" fill="#ffd166"/><path d="M-17 1 H17" stroke="#d99a2b" stroke-width="3.5"/><circle cy="7" r="3.6" fill="#26305e"/><path d="M0 9 V16" stroke="#26305e" stroke-width="3"/><ellipse cx="-6" cy="-8" rx="4" ry="3" fill="#fff" opacity=".75"/></g><path d="M40 74 L42 22 Q43 14 51 19 L86 44 Z" fill="#9a9ea8"/><path d="M160 74 L158 22 Q157 14 149 19 L114 44 Z" fill="#9a9ea8"/><path d="M50 58 L51 34 L70 47 Z" fill="#7d818c"/><path d="M150 58 L149 34 L130 47 Z" fill="#7d818c"/>
+<ellipse cx="100" cy="90" rx="66" ry="54" fill="#9a9ea8"/><ellipse cx="76" cy="88" rx="8.5" ry="10.5" fill="#23283a"/><ellipse cx="124" cy="88" rx="8.5" ry="10.5" fill="#23283a"/><circle cx="79" cy="84" r="3.2" fill="#fff"/><circle cx="127" cy="84" r="3.2" fill="#fff"/>
+<path d="M94 101 H106 L100 108 Z" fill="#e58a9c"/><path d="M100 108 Q99 118 88 116 M100 108 Q101 118 112 116" stroke="#23283a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M22 96 L46 100 M22 112 L46 109 M178 96 L154 100 M178 112 L154 109" stroke="#e8eaf0" stroke-width="3" stroke-linecap="round"/></g></svg><div class="celdas" id="celdas"></div></div>
+    <section class="papel">
+      <div class="fila"><h3 id="pista" role="status"></h3><span class="palas" id="palas"></span></div>
+      <div class="hallazgo" id="hallazgo" hidden><svg width="76" height="76" viewBox="0 0 60 60" aria-hidden="true"><use id="premio-uso" href="#p-estrella"/></svg><b id="premio-texto"></b></div>
+      <p class="nota" id="ayuda-tesoro"></p>
+      <button class="boton" id="otra-vez" hidden></button>
+      <div class="coleccion" id="coleccion" role="img"></div>
+    </section>
+  </dialog>
   <div class="aviso" id="aviso" role="status" popover="manual"></div>
 </div>
 
@@ -297,11 +387,12 @@ var CONFIG = {
 (function () {
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
-var K_SESION = 'di_sesion', K_CACHE = 'di_cache', K_PEND = 'di_pendientes', K_BOT = 'di_botellas_pend', K_BORR = 'di_borradores', K_QUIEN = 'di_quien', K_MUSICA = 'di_musica';
+var K_SESION = 'di_sesion', K_CACHE = 'di_cache', K_PEND = 'di_pendientes', K_BOT = 'di_botellas_pend', K_BORR = 'di_borradores', K_QUIEN = 'di_quien', K_MUSICA = 'di_musica', K_COLA = 'di_cola', K_RESP = 'di_respuesta', K_TESORO = 'di_tesoro';
+var PERSONALES = [K_PEND, K_BOT, K_BORR, K_COLA, K_RESP, K_TESORO];
 var BOLSA = 'recuerdos', CAMPOS_FOTO = 'id,autor,album_id,ruta,ruta_mini,descripcion,al_widget,bytes,created_at', LIMITE = 1e9;
 var sb = null, yo = null, saliendo = false;
 var datos = vacio();
-function vacio() { return { miembros: [], ajustes: null, albumes: [], fotos: [], botellas: [] }; }
+function vacio() { return { miembros: [], ajustes: null, albumes: [], fotos: [], botellas: [], pregunta: null, respuestas: [], comida: null, juego: null, tesoros: [] }; }
 
 /* ===== Utilidades ===== */
 function leer(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -339,7 +430,7 @@ function cuantas(n) { return n === 1 ? '1 foto' : n.toLocaleString('es-CL') + ' 
 function abrir(id) { if (!$(id).open) $(id).showModal(); $(id).scrollTop = 0; }
 function cerrar(id) { if ($(id).open) $(id).close(); }
 document.querySelectorAll('dialog').forEach(function (d) {
-  d.addEventListener('click', function (e) { if ((e.target === d && d.id !== 'visor') || e.target.closest('[data-cerrar]')) d.close(); });
+  d.addEventListener('click', function (e) { if ((e.target === d && d.classList.contains('hoja')) || e.target.closest('[data-cerrar]')) d.close(); });
 });
 
 /* ===== Fotos privadas: enlaces que vencen a los 10 minutos ===== */
@@ -370,18 +461,20 @@ function pintar() {
   var a = datos.ajustes;
   $('mar-textos').hidden = !yo; $('entrar').hidden = !!yo; $('nav').hidden = !yo;
   $('mar').hidden = !!yo && vistaActual !== 'mar';
-  $('islas').hidden = !yo || vistaActual !== 'islas'; $('album').hidden = !yo || vistaActual !== 'album';
-  document.querySelectorAll('[data-ir]').forEach(function (b) { if (b.dataset.ir === (vistaActual === 'mar' ? 'mar' : 'islas')) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  ['islas', 'album', 'pregunta', 'nebula'].forEach(function (v) { $(v).hidden = !yo || vistaActual !== v; });
+  document.querySelectorAll('[data-ir]').forEach(function (b) { if (b.dataset.ir === (vistaActual === 'album' ? 'islas' : vistaActual)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   $('km').textContent = '';
   if (!yo) { $('vela').style.display = 'none'; velaRuta = ''; return; }
   // Cada quien se ve cerca, y a su amor en la isla de enfrente
   var der = miembro().isla === 'derecha';
   $('cerca').setAttribute('href', der ? '#monita' : '#monito');
   $('lejos').setAttribute('href', der ? '#monito' : '#monita');
+  $('p-cerca').setAttribute('href', der ? '#monita' : '#monito'); $('p-lejos').setAttribute('href', der ? '#monito' : '#monita');
+  pintarHallazgos(); pintarPregunta(); pintarNebula();
   var n = sinAbrir().length;
   $('texto-botellas').textContent = n === 1 ? 'Botella nueva' : n ? n + ' botellas nuevas' : 'Botellas';
   $('ver-botellas').className = n ? 'nueva' : '';
-  var p = (leer(K_PEND) ? 1 : 0) + (leer(K_BOT) || []).length;
+  var p = (leer(K_PEND) ? 1 : 0) + (leer(K_BOT) || []).length + (leer(K_COLA) || []).length;
   $('pendiente').hidden = !p; $('pendiente').textContent = p === 1 ? 'Algo espera conexión' : p + ' cosas esperan conexión';
   var f = fotoVela(), ruta = f ? f.ruta_mini : '';
   if (!ruta) $('vela').style.display = 'none';
@@ -428,8 +521,8 @@ async function traer() {
     sb.from('miembros').select('id,nombre,isla,apodos'),
     sb.from('ajustes').select('km,fecha_encuentro').eq('id', 1).maybeSingle(),
     sb.from('albumes').select('id,nombre,created_at').order('created_at'),
-    todasLasFotos(), pedirBotellas()
-  ]);
+    todasLasFotos(), pedirBotellas(), sb.from('tesoros').select('id,autor,premio').limit(1000)
+  ].concat(pedirDia()));
   if (yo !== de) return;
   var malo = r.find(function (x) { return x.error; });
   if (malo) { aviso(sinRed(fallo(malo)) ? 'Sin conexión. Ves lo último guardado en este teléfono.' : 'No se pudieron traer los datos. Vuelve a intentarlo en un rato.', true); return; }
@@ -437,6 +530,7 @@ async function traer() {
   datos.miembros = r[0].data;
   datos.ajustes = Object.assign({}, r[1].data, leer(K_PEND));
   datos.albumes = r[2].data; datos.fotos = r[3].data; recibirBotellas(r[4].data);
+  datos.tesoros = r[5].data; recibirDia(r.slice(6));
   if (vistaActual === 'album' && albumActual && !album(albumActual)) vistaActual = 'islas';
   guardarCopia(); pintar();
 }
@@ -445,13 +539,15 @@ async function novedades() {
   if (!yo || document.hidden || !navigator.onLine) return;
   var de = yo, ultima = datos.fotos[0], q = sb.from('fotos').select(CAMPOS_FOTO).order('created_at', { ascending: false }).limit(100);
   if (ultima) q = q.gt('created_at', ultima.created_at);
-  var r = await Promise.all([pedirBotellas(), q]);
-  if (yo !== de || r[0].error || r[1].error) return; // se reintenta al minuto siguiente
+  var r = await Promise.all([pedirBotellas(), q].concat(pedirDia()));
+  if (yo !== de || r.some(function (x) { return x.error; })) return; // se reintenta al minuto siguiente
   var antes = sinAbrir().length; recibirBotellas(r[0].data);
   var nuevas = r[1].data.filter(function (f) { return !foto(f.id); });
+  var otroAntes = contestoOtro(); recibirDia(r.slice(2));
   datos.fotos = nuevas.concat(datos.fotos); guardarCopia(); pintar();
   if (nuevas.some(function (f) { return f.autor !== yo; })) aviso('Llegó una foto de ' + miembro(true).nombre);
   else if (sinAbrir().length > antes) aviso('Llegó una botella de ' + miembro(true).nombre);
+  else if (contestoOtro() && !otroAntes) aviso(miembro(true).nombre + ' contestó la pregunta del día');
 }
 
 /* ===== Guardar: primero en el teléfono, después en la nube ===== */
@@ -484,24 +580,38 @@ async function subirBotella(b) {
   var r = await sb.from('botellas').insert({ id: b.id, texto: b.texto || null, dibujo_ruta: ruta });
   return r.error && r.error.code !== '23505' ? fallo(r) : null;
 }
-// Una sola subida a la vez, para que ninguna botella salga dos veces
-var subiendo = null;
-function subirBotellas() {
-  if (subiendo) return subiendo;
-  subiendo = (async function () {
-    var res = 'nada', b;
-    while (yo && (b = (leer(K_BOT) || [])[0])) {
-      var e = await subirBotella(b);
+// Una sola subida a la vez por cola, para que nada salga dos veces
+var subiendo = {};
+function subirCola(k, subir) {
+  if (subiendo[k]) return subiendo[k];
+  subiendo[k] = (async function () {
+    var res = 'nada', x;
+    while (yo && (x = (leer(k) || [])[0])) {
+      var e = await subir(x);
       if (e) return sinRed(e) ? 'espera' : 'error';
-      escribir(K_BOT, (leer(K_BOT) || []).filter(function (x) { return x.id !== b.id; })); res = 'ok';
+      var resto = (leer(k) || []).filter(function (y) { return y.id !== x.id; }); escribir(k, resto.length ? resto : null); res = 'ok';
     }
     return res;
-  })().finally(function () { subiendo = null; });
-  return subiendo;
+  })().finally(function () { subiendo[k] = null; });
+  return subiendo[k];
+}
+function subirBotellas() { return subirCola(K_BOT, subirBotella); }
+// Cuidados de Nebula y tesoros: filas simples con identificador propio
+function subirFilas() {
+  return subirCola(K_COLA, async function (x) {
+    var r = await sb.from(x.tabla).insert(Object.assign({ id: x.id }, x.fila));
+    return r.error && r.error.code !== '23505' ? fallo(r) : null;
+  });
+}
+async function encolar(tabla, fila) {
+  if (!escribir(K_COLA, (leer(K_COLA) || []).concat({ id: crypto.randomUUID(), tabla: tabla, fila: fila }))) return 'error';
+  sumarCola(); pintar();
+  if (subiendo[K_COLA]) await subiendo[K_COLA];
+  var r = await subirFilas(); guardarCopia(); pintar(); return r;
 }
 async function sincronizar() {
   if (!yo) return;
-  var r = [await subirPendiente(), await subirBotellas()];
+  var r = [await subirPendiente(), await subirBotellas(), await subirFilas()];
   if (r.includes('error')) aviso('Algo no se pudo guardar. Sigue en este teléfono.', true);
   else if (r.includes('ok')) aviso('Lo que estaba pendiente ya se guardó');
   await traer(); pintar();
@@ -521,7 +631,7 @@ async function cerrarSesion(mensaje) {
   saliendo = true;
   await sb.auth.signOut({ scope: 'local' });
   yo = null; datos = vacio(); enlaces = {}; vistaActual = 'mar';
-  [K_CACHE, K_PEND, K_BOT, K_BORR].forEach(function (k) { escribir(k, null); });
+  PERSONALES.concat(K_CACHE).forEach(function (k) { escribir(k, null); });
   trazos = []; $('nota-texto').value = '';
   document.querySelectorAll('dialog[open]').forEach(function (d) { d.close(); });
   pintar(); errorEntrar(mensaje); saliendo = false;
@@ -530,7 +640,7 @@ function empezar(id) {
   yo = id;
   var c = leer(K_CACHE);
   // Si entra la otra persona en este teléfono, no hereda lo pendiente
-  if (c && c.de !== id) [K_PEND, K_BOT, K_BORR].forEach(function (k) { escribir(k, null); });
+  if (c && c.de !== id) PERSONALES.forEach(function (k) { escribir(k, null); });
   if (c && c.de === id && c.miembros) { delete c.de; datos = Object.assign(vacio(), c); }
   pintar();
 }
@@ -584,7 +694,7 @@ $('form-ajustes').addEventListener('submit', async function (ev) {
   else error('error-ajustes', 'No se pudo guardar en la nube. Prueba de nuevo.');
 });
 $('salir').addEventListener('click', async function () {
-  if ((leer(K_PEND) || (leer(K_BOT) || []).length) && !confirm('Hay algo sin subir y se perderá. ¿Cerrar sesión igual?')) return;
+  if ((leer(K_PEND) || (leer(K_BOT) || []).length || (leer(K_COLA) || []).length) && !confirm('Hay algo sin subir y se perderá. ¿Cerrar sesión igual?')) return;
   await cerrarSesion();
 });
 
@@ -799,7 +909,7 @@ $('form-botella').addEventListener('submit', async function (ev) {
   // Ya quedó guardada en el teléfono: se puede soltar el borrador
   trazos = []; $('nota-texto').value = ''; borrador(); cerrar('d-botella'); pintar();
   // Si había otra subida en curso, se espera y se vuelve a revisar la cola
-  if (subiendo) await subiendo;
+  if (subiendo[K_BOT]) await subiendo[K_BOT];
   var r = await subirBotellas(); pintar();
   if (r === 'espera') aviso('Sin conexión. La botella saldrá sola cuando vuelva.', true);
   else if (r === 'error') aviso('La botella no pudo salir. Sigue en este teléfono.', true);
@@ -843,6 +953,152 @@ async function leerBotella(id) {
   }
 }
 $('responder').addEventListener('click', function () { cerrar('d-carta'); cerrar('d-botellas'); abrirBotella(); });
+
+/* ===== Pregunta del día ===== */
+function pedirDia() {
+  var ultimo = function (t) { return sb.from('cuidados').select('autor,created_at').eq('tipo', t).order('created_at', { ascending: false }).limit(1); };
+  return [sb.rpc('pregunta_de_hoy'), sb.from('respuestas').select('autor,texto').eq('fecha', hoy()), ultimo('comida'), ultimo('juego')];
+}
+function recibirDia(r) {
+  datos.pregunta = r[0].data[0] || null; datos.respuestas = r[1].data;
+  datos.comida = r[2].data[0] || null; datos.juego = r[3].data[0] || null; sumarCola();
+}
+// Lo que hice sin conexión también cuenta mientras espera para subir
+function sumarCola() {
+  (leer(K_COLA) || []).forEach(function (x) {
+    if (x.tabla === 'cuidados') { var a = datos[x.fila.tipo]; if (!a || a.created_at < x.fila.created_at) datos[x.fila.tipo] = { autor: yo, created_at: x.fila.created_at }; }
+    else if (!datos.tesoros.some(function (t) { return t.id === x.id; })) datos.tesoros.push({ id: x.id, autor: yo, premio: x.fila.premio });
+  });
+}
+function miRespuesta() { return datos.respuestas.find(function (x) { return x.autor === yo; }); }
+function contestoOtro() { return !!datos.pregunta && datos.pregunta.respuestas_listas > (miRespuesta() ? 1 : 0); }
+function globo(autor, texto) { var g = el('div', 'globo' + (autor === yo ? '' : ' otro')); g.append(el('small', '', nombre(autor)), el('p', '', texto)); return g; }
+var fechaCaja = null;
+function pintarPregunta() {
+  var p = datos.pregunta, mia = miRespuesta(), otra = datos.respuestas.find(function (x) { return x.autor !== yo; }), su = miembro(true).nombre;
+  var vieja = p && p.fecha !== hoy(); // la copia guardada puede ser de ayer
+  $('punto-pregunta').hidden = !p || vieja || !!mia;
+  $('p-texto').textContent = !p || vieja ? 'La pregunta de hoy' : p.texto;
+  $('form-respuesta').hidden = !p || vieja || !!mia; $('pregunta').classList.toggle('encendido', !!(mia && otra && !vieja));
+  $('p-estado').textContent = !p ? 'Todavía no hay preguntas cargadas.' : vieja ? 'Conéctate para ver la pregunta nueva.'
+    : mia && otra ? 'El faro está encendido: contestaron los dos.'
+    : mia ? 'Tu respuesta está guardada. El faro se enciende cuando conteste ' + su + '.'
+    : contestoOtro() ? su + ' ya contestó. Su respuesta se abre cuando contestes tú.' : 'Las respuestas se abren cuando contesten los dos.';
+  $('p-globos').replaceChildren();
+  if (vieja || !p) return;
+  if (mia) $('p-globos').append(globo(yo, mia.texto));
+  if (mia && otra) $('p-globos').append(globo(otra.autor, otra.texto));
+  if (fechaCaja !== p.fecha) { fechaCaja = p.fecha; var b = leer(K_RESP); $('respuesta').value = b && b.fecha === p.fecha ? b.texto : ''; error('error-respuesta'); }
+}
+$('respuesta').addEventListener('input', function () { error('error-respuesta'); escribir(K_RESP, this.value ? { fecha: fechaCaja, texto: this.value } : null); });
+$('form-respuesta').addEventListener('submit', async function (ev) {
+  ev.preventDefault(); error('error-respuesta');
+  var t = $('respuesta').value.trim(), f = datos.pregunta.fecha; if (!t) { error('error-respuesta', 'Escribe algo primero.'); return; }
+  if (f !== hoy()) { await traer(); aviso('Ya cambió el día: hay una pregunta nueva.', true); return; }
+  var b = $('encender'); ocupado(b, 'Encendiendo…');
+  var r = await sb.from('respuestas').insert({ fecha: f, texto: t }); ocupado(b);
+  if (r.error && r.error.code !== '23505') { error('error-respuesta', explicar(fallo(r), 'Tu respuesta sigue aquí: prueba de nuevo.')); return; }
+  escribir(K_RESP, null); $('respuesta').value = '';
+  if (!r.error) { datos.respuestas.push({ autor: yo, texto: t }); datos.pregunta.respuestas_listas++; guardarCopia(); }
+  pintar(); await traer();
+});
+$('ver-anteriores').addEventListener('click', async function () {
+  ocupado(this, 'Buscando…');
+  var r = await sb.from('respuestas').select('fecha,autor,texto,preguntas_dia(preguntas(texto))').lt('fecha', hoy()).order('fecha', { ascending: false }).limit(200);
+  ocupado(this);
+  if (r.error) { aviso(sinRed(fallo(r)) ? 'Sin conexión. Prueba de nuevo cuando vuelva.' : 'No se pudieron traer las respuestas.', true); return; }
+  var caja = $('lista-anteriores'), fecha = ''; caja.replaceChildren();
+  r.data.forEach(function (x) {
+    if (x.fecha !== fecha) { fecha = x.fecha; caja.append(el('h3', '', x.preguntas_dia.preguntas.texto), el('small', 'nota', new Date(fecha + 'T12:00:00Z').toLocaleDateString('es-CL', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }))); }
+    caja.append(globo(x.autor, x.texto));
+  });
+  $('sin-anteriores').hidden = !!r.data.length; abrir('d-anteriores');
+});
+
+/* ===== Nebula: tiene hambre o se aburre con las horas, pero nunca le pasa nada malo ===== */
+var DURA = { comida: 20, juego: 26 }, despierta = 0;
+function nivel(t) { var c = datos[t]; return c ? Math.max(6, Math.min(100, Math.round(100 - (Date.now() - Date.parse(c.created_at)) / 36e5 / DURA[t] * 100))) : 40; }
+function pintarNebula() {
+  var c = nivel('comida'), j = nivel('juego'), h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: CONFIG.zona, hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+  var duerme = (h >= 23 || h < 7) && Date.now() > despierta;
+  ['comida', 'juego'].forEach(function (t) {
+    var n = nivel(t), d = datos[t]; $('n-' + t).firstElementChild.style.width = n + '%'; $('n-' + t).setAttribute('aria-valuenow', n);
+    $('q-' + t).textContent = d ? nombre(d.autor) + ', ' + cuando(d.created_at) : 'Todavía nadie';
+  });
+  $('animo').textContent = duerme ? 'Está durmiendo. Shh…' : c < 30 && j < 30 ? 'Está mimosa, quiere cariño' : c < 30 ? 'Le dio hambre' : j < 30 ? 'Quiere jugar contigo' : 'Está feliz y ronroneando';
+  $('gata-uso').setAttribute('href', duerme ? '#gata-duerme' : '#gata'); $('punto-nebula').hidden = c >= 30 && j >= 30;
+}
+function carino(salta) {
+  despierta = Date.now() + 8000; pintarNebula(); $('corazones').replaceChildren();
+  for (var i = 0; i < 5; i++) { var g = svg('g', { transform: 'translate(' + (118 + i * 36) + ' ' + (150 + (i % 2) * 26) + ')' }), p = svg('path', { d: 'M12 22 C-2 12 0 2 7 2 C10 2 12 5 12 7 C12 5 14 2 17 2 C24 2 26 12 12 22 Z', fill: '#ee5f7e' }); p.style.animationDelay = i * .12 + 's'; g.append(p); $('corazones').append(g); }
+  if (salta) { $('nebula').classList.add('salta'); setTimeout(function () { $('nebula').classList.remove('salta'); }, 1100); }
+}
+async function cuidar(t) {
+  carino(t === 'juego');
+  if (nivel(t) > 85) { aviso(t === 'comida' ? 'Nebula ya está llenita' : 'Nebula ya jugó, ahora quiere mimos'); return; }
+  var r = await encolar('cuidados', { tipo: t, created_at: new Date().toISOString() });
+  if (r === 'espera') aviso('Sin conexión. Se guardará solo cuando vuelva.', true);
+  else if (r === 'error') aviso('No se pudo guardar. Se volverá a intentar.', true);
+  else aviso(t === 'comida' ? 'Nebula comió rico' : 'Nebula jugó contigo');
+}
+$('dar-comida').addEventListener('click', function () { cuidar('comida'); }); $('dar-juego').addEventListener('click', function () { cuidar('juego'); });
+$('tocar-gata').addEventListener('mousedown', function (e) { e.preventDefault(); }); // sin recuadro de foco al tocar
+$('tocar-gata').addEventListener('click', function () { carino(false); });
+$('tocar-gata').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); carino(false); } });
+
+/* ===== Tesoro escondido: se juega solo, las veces que quieras ===== */
+var PREMIOS = { estrella: 'Una estrella de mar para tu isla', concha: 'Una concha para tu isla', gerbera: 'Una gerbera para tu isla', cangrejo: 'Un cangrejo para tu isla', lana: 'Una pelota de lana para Nebula', pescadito: 'Un pescadito para Nebula', raton: 'Un ratoncito de juguete para Nebula', cojin: 'Un cojín para Nebula' };
+var DE_ISLA = ['estrella', 'concha', 'gerbera', 'cangrejo'], DE_NEBULA = ['lana', 'pescadito', 'raton', 'cojin'], PALAS = 6;
+function azar(n) { return Math.floor(Math.random() * n); }
+function tengo(p, todos) { return datos.tesoros.filter(function (t) { return t.premio === p && (todos || t.autor === yo); }).length; }
+function ponerPremios(caja, lista, todos, lugares, tam) {
+  $(caja).replaceChildren(); lista.forEach(function (p, i) { if (tengo(p, todos)) $(caja).append(svg('use', { href: '#p-' + p, transform: 'translate(' + lugares[i] + ') scale(' + tam + ')' })); });
+}
+function pintarHallazgos() {
+  ponerPremios('hallazgos', DE_ISLA, false, ['58 654', '188 650', '222 658', '10 658'], .52);
+  ponerPremios('juguetes', DE_NEBULA, true, ['106 402', '156 406', '206 404', '254 400'], .62);
+}
+function juegoNuevo(antes) {
+  var t = azar(25); if (antes && t === antes.t) t = (t + 1 + azar(24)) % 25;
+  var nuevos = Object.keys(PREMIOS).filter(function (p) { return !tengo(p, DE_NEBULA.includes(p)); }), de = nuevos.length ? nuevos : Object.keys(PREMIOS);
+  return { t: t, hoyos: [], premio: de[azar(de.length)] };
+}
+var partida = null, celdas = [];
+for (var k = 0; k < 25; k++) (function (i) { var b = el('button'); b.type = 'button'; b.addEventListener('click', function () { cavar(i); }); celdas.push(b); $('celdas').append(b); })(k);
+function pasos(i, t) { return Math.abs(Math.floor(i / 5) - Math.floor(t / 5)) + Math.abs(i % 5 - t % 5); }
+function clima(i) { var d = pasos(i, partida.t); return d === 1 ? 'quema' : d === 2 ? 'tibio' : 'frio'; }
+function pintarTesoro() {
+  var g = partida.hoyos.includes(partida.t), fin = g || partida.hoyos.length >= PALAS, quedan = PALAS - partida.hoyos.length, ult = partida.hoyos[partida.hoyos.length - 1];
+  celdas.forEach(function (b, i) {
+    var lugar = 'Fila ' + (Math.floor(i / 5) + 1) + ', columna ' + (i % 5 + 1), abierto = partida.hoyos.includes(i); b.replaceChildren(); b.className = '';
+    if (i === partida.t && fin) { b.className = 'cofre'; var s = svg('svg', { viewBox: '0 0 100 90', width: '78%', 'aria-hidden': 'true' }); s.append(svg('use', { href: '#cofre' })); b.append(s); b.setAttribute('aria-label', lugar + ', el cofre'); }
+    else if (abierto) { b.className = clima(i); b.textContent = { frio: 'Frío', tibio: 'Tibio', quema: 'Quema' }[b.className]; b.setAttribute('aria-label', lugar + ', ' + b.textContent); }
+    else b.setAttribute('aria-label', lugar + ', sin excavar');
+  });
+  $('pista').textContent = g ? '¡Lo encontraste!' : fin ? 'Se acabaron las palas' : ult === undefined ? 'Elige dónde cavar' : { quema: '¡Quema! Está al lado', tibio: 'Tibio, vas bien', frio: 'Frío, prueba lejos' }[clima(ult)];
+  $('palas').hidden = fin; $('palas').textContent = quedan === 1 ? '1 pala' : quedan + ' palas';
+  $('hallazgo').hidden = !g; $('premio-uso').setAttribute('href', '#p-' + partida.premio); $('premio-texto').textContent = PREMIOS[partida.premio];
+  $('ayuda-tesoro').hidden = g; $('ayuda-tesoro').textContent = fin ? 'El cofre estaba ahí. Nebula ya está enterrando otro.' : 'Toca la arena para excavar. Mientras más caliente, más cerca.';
+  $('otra-vez').hidden = !fin; $('otra-vez').textContent = g ? 'Buscar otro tesoro' : 'Jugar otra vez';
+  var total = 0; $('coleccion').replaceChildren();
+  Object.keys(PREMIOS).forEach(function (p) {
+    var n = tengo(p), c = el('span', n ? '' : 'falta'), s = svg('svg', { viewBox: '0 0 60 60', width: 36, height: 36 }); total += n;
+    s.append(svg('use', { href: '#p-' + p })); c.append(s); if (n > 1) c.append(el('b', '', String(n))); $('coleccion').append(c);
+  });
+  $('coleccion').setAttribute('aria-label', 'Tesoros encontrados: ' + total);
+}
+async function cavar(i) {
+  if (partida.hoyos.includes(i) || partida.hoyos.includes(partida.t) || partida.hoyos.length >= PALAS) return;
+  partida.hoyos.push(i); escribir(K_TESORO, partida);
+  if (i !== partida.t) { pintarTesoro(); return; }
+  var r = encolar('tesoros', { premio: partida.premio }); pintarTesoro(); r = await r; pintarTesoro();
+  if (r === 'espera') aviso('Sin conexión. Tu tesoro se guardará solo cuando vuelva.', true); else if (r === 'error') aviso('No se pudo guardar el tesoro. Se volverá a intentar.', true);
+}
+$('abrir-tesoro').addEventListener('click', function () {
+  partida = leer(K_TESORO); if (!partida || partida.hoyos.includes(partida.t) || partida.hoyos.length >= PALAS) partida = juegoNuevo(partida);
+  pintarTesoro(); abrir('d-tesoro');
+});
+$('otra-vez').addEventListener('click', function () { partida = juegoNuevo(partida); escribir(K_TESORO, partida); pintarTesoro(); $('d-tesoro').scrollTop = 0; });
 
 /* ===== Música de fondo =====
    iOS solo deja sonar después de un toque. Con "ambient" respeta el botón de

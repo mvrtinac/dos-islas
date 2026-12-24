@@ -1,29 +1,4 @@
-const {chromium,devices}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
-const [,,R,OUT]=process.argv;let ok=0,mal=0;const t=(n,c)=>{c?ok++:(mal++,console.log('FALLA',n))};
-const mime={html:'text/html',js:'text/javascript',json:'application/json',png:'image/png',woff2:'font/woff2',mp3:'audio/mpeg'};
-const srv=http.createServer((q,r)=>{let f=q.url.split('?')[0];if(f=='/')f='/index.html';f=path.join(R,f);if(!fs.existsSync(f)){r.writeHead(404);return r.end()}let b=fs.readFileSync(f);
- if(f.endsWith('index.html'))b=b.toString().replace(/  url: '.*'/,"  url: 'https://prueba.supabase.co'").replace(/  clave: '.*'/,"  clave: 'publica'");r.writeHead(200,{'content-type':mime[f.split('.').pop()]});r.end(b)});
-// Base en memoria compartida por los dos teléfonos
-const db={miembros:[{id:'a',nombre:'Monito',isla:'izquierda',apodos:['apodo tres']},{id:'b',nombre:'Monita',isla:'derecha',apodos:[]}],ajustes:[{id:1,km:441,fecha_encuentro:null}],albumes:[],fotos:[],botellas:[]},arch=new Map();let seq=0;
-const mk=async(b,dev,quien,ctl)=>{const {defaultBrowserType,...d}=devices[dev];const x=await b.newContext({...d,locale:'es-CL'});const p=await x.newPage();p.setDefaultTimeout(9000);p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));p.on('dialog',e=>e.accept());
-await x.route('https://prueba.supabase.co/**',async r=>{const q=r.request(),u=new URL(q.url()),h={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'*'},j=(s,o)=>r.fulfill({status:s,headers:h,contentType:'application/json',body:JSON.stringify(o)});
- if(q.method()=='OPTIONS')return r.fulfill({status:204,headers:h});if(ctl.caida)return r.abort();const m=q.method();
- if(u.pathname.includes('/token')){const z=o=>Buffer.from(JSON.stringify(o)).toString('base64url'),e=Math.floor(Date.now()/1000)+3600;return j(200,{access_token:z({alg:'HS256'})+'.'+z({sub:quien,exp:e})+'.x',refresh_token:'r',token_type:'bearer',expires_in:3600,expires_at:e,user:{id:quien,aud:'authenticated'}})}
- if(u.pathname.includes('/logout'))return r.fulfill({status:204,headers:h});
- if(u.pathname.startsWith('/storage/v1/')){const k=u.pathname.slice(12);
-  if(k=='object/sign/recuerdos'){return j(200,q.postDataJSON().paths.map(p=>arch.has(p)?{path:p,signedURL:'/object/sign/recuerdos/'+p+'?token=x',error:null}:{path:p,signedURL:null,error:'no'}))}
-  if(k.startsWith('object/sign/recuerdos/'))return r.fulfill({status:200,headers:h,contentType:k.endsWith('png')?'image/png':'image/jpeg',body:arch.get(k.slice(22))});
-  if(m=='POST'){if(ctl.sinEspacio)return j(400,{statusCode:'413',error:'x',message:'too large'});const n=k.slice(17);if(arch.has(n))return j(400,{statusCode:'409',error:'Duplicate',message:'The resource already exists'});let c=q.postDataBuffer();const a=c.indexOf(Buffer.from([0xff,0xd8,0xff])),g=c.indexOf(Buffer.from([0x89,0x50,0x4e,0x47]));const i=a>=0&&(g<0||a<g)?a:g;arch.set(n,i>0?c.subarray(i):c);ctl.subidas=(ctl.subidas||0)+1;return j(200,{Key:n,Id:'1'})}
-  if(m=='DELETE'){q.postDataJSON().prefixes.forEach(p=>arch.delete(p));return j(200,[])}}
- const tb=u.pathname.split('/').pop(),T=db[tb],f=[...u.searchParams].filter(([k])=>!['select','order','limit','offset','columns'].includes(k));
- const pasa=o=>f.every(([k,v])=>v.startsWith('eq.')?String(o[k])===v.slice(3):v.startsWith('gt.')?o[k]>v.slice(3):v=='is.null'?o[k]==null:true);
- if(m=='GET'){let l=T.filter(pasa);if((u.searchParams.get('order')||'').includes('desc'))l=[...l].sort((a,b)=>a.created_at<b.created_at?1:-1);const o=+(u.searchParams.get('offset')||0);l=l.slice(o,o+ +(u.searchParams.get('limit')||1000));return j(200,l)}
- if(m=='POST'){const o=q.postDataJSON();if(o.id&&T.some(x=>x.id==o.id))return j(409,{code:'23505',message:'dup'});const n={id:'x'+ ++seq,autor:quien,abierta_en:null,created_at:new Date(Date.now()+seq).toISOString(),...o};T.push(n);if(ctl.corta){ctl.corta=0;return r.abort()}return j(201,[n])}
- if(m=='PATCH'){const c=q.postDataJSON(),l=T.filter(pasa);l.forEach(o=>Object.assign(o,c));return j(200,l)}
- if(m=='DELETE'){const l=T.filter(o=>pasa(o)&&(tb!='fotos'||o.autor==quien));db[tb]=T.filter(o=>!l.includes(o));if(tb=='albumes')db.fotos.forEach(f=>{if(l.some(a=>a.id==f.album_id))f.album_id=null});return j(200,l)}
- j(404,{})});
-await p.goto(`http://localhost:${srv.address().port}/`);await p.check(`[name=quien][value=${quien=='a'?'izquierda':'derecha'}]`,{force:true});await p.fill('#clave','x');await p.click('#boton-entrar');await p.waitForFunction(()=>document.querySelector('#km').textContent);return {x,p}};
-const toast=(p,s)=>p.waitForFunction(s=>{const a=document.querySelector('#aviso');return a.matches(':popover-open')&&a.textContent.includes(s)},s);
+const {chromium,OUT,res,t,srv,db,arch,mk,toast}=require('./comun.js');
 (async()=>{await new Promise(r=>srv.listen(0,r));const br=await chromium.launch();
 const im=async(w,h,c,c2,n)=>{const p=await br.newPage({viewport:{width:w,height:h}});await p.setContent(`<body style="margin:0;height:100vh;background:radial-gradient(circle at 60% 40%,${c},${c2})">`);const b=await p.screenshot({type:'jpeg'});await p.close();return {name:n,mimeType:'image/jpeg',buffer:b}};
 const F=[await im(2400,1800,'#ffd166','#ee5f7e','1.jpg'),await im(1200,1600,'#7cc2a0','#2b4a9c','2.jpg'),await im(900,900,'#fff','#7a4b38','3.jpg')];
@@ -67,4 +42,4 @@ await a.click('#musica');t('música apagada',(await a.getAttribute('#musica','ar
 const mus=await a.evaluate(async()=>{const c=new AudioContext(),b=await c.decodeAudioData(await(await fetch('./mar.mp3')).arrayBuffer());const d=b.getChannelData(0),s=c.sampleRate,i=Math.round(.5*s),n=Math.round(64*s);let e=0,p=0;for(let k=0;k<2000;k++){e+=Math.abs(d[i+k]-d[i+n+k]);p+=Math.abs(d[i+k])}return [b.duration,e/p]});t('loop cierra '+mus,mus[0]>=64.5&&mus[1]<.35);
 t('errores JS '+a.errs+b.errs,!a.errs.length&&!b.errs.length);
 for(const p of[a,b])t('sin desborde',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-console.log('etapa 2: pasan',ok,'fallan',mal);await br.close();srv.close()})().catch(e=>{console.log('ERROR',e.message,'pasan',ok);process.exit(1)});
+console.log('etapa 2: pasan',res.ok,'fallan',res.mal);await br.close();srv.close()})().catch(e=>{console.log('ERROR',e.message,'pasan',res.ok);process.exit(1)});

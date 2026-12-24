@@ -10,7 +10,7 @@ const mk=async(dev,st)=>{const {defaultBrowserType,...d}=devices[dev];const x=aw
  if(u.includes('/token')){const c=q.postDataJSON();st.correo=c.email;if(st.auth500)return j(500,{message:'x'});if(c.password==='sinconfirmar')return j(400,{code:400,error_code:'email_not_confirmed',msg:'Email not confirmed'});if(c.password!=='buena')return j(400,{code:400,error_code:'invalid_credentials',msg:'Invalid login credentials'});
   const e=Math.floor(Date.now()/1000)+3600,z=o=>Buffer.from(JSON.stringify(o)).toString('base64url');return j(200,{access_token:z({alg:'HS256'})+'.'+z({sub:'id-a',exp:e})+'.x',refresh_token:'r',token_type:'bearer',expires_in:3600,expires_at:e,user:{id:'id-a',aud:'authenticated',email:'a@a.cl'}})}
  if(u.includes('/logout'))return r.fulfill({status:204,headers:h});
- if(/\/(albumes|fotos|botellas)\?/.test(u))return j(200,[]);if(u.includes('/miembros'))return j(200,st.miembro?[st.miembro]:[]);
+ if(/\/(albumes|fotos|botellas|respuestas|cuidados|tesoros)\?|\/rpc\//.test(u))return j(200,[]);if(u.includes('/miembros'))return j(200,st.miembro?[st.miembro]:[]);
  if(u.includes('/ajustes')){if(q.method()=='PATCH'){if(st.rechaza)return j(403,{message:'permission denied'});const c=q.postDataJSON();st.ajustes={km:c.km,fecha_encuentro:c.fecha_encuentro};st.n=(st.n||0)+1}return j(200,[st.ajustes])}
  j(404,{})});await p.goto(U);return {x,p}};
 const mas=n=>new Date(Date.now()+n*864e5).toLocaleDateString('en-CA',{timeZone:'America/Santiago'});
